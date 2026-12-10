@@ -2,9 +2,14 @@
 
 /* Spalvos ir šriftai – iš dabartinės vartumita.lt svetainės */
 @theme {
-  --color-brand: #ff3a22;
-  --color-brand-dark: #e02a12;
+  /* brand – tekstui ir mygtukams (kontrastas su baltu 5.07:1, WCAG AA);
+     brand-bright – firminė ryški raudona tik dekoracijoms (ikonos, linijos), tekstui per blyški (3.57:1) */
+  --color-brand: #d42a13;
+  --color-brand-dark: #b4220f;
+  --color-brand-bright: #ff3a22;
   --color-ink: #414048;
+  /* Antraeilis tekstas (vietoj text-ink/70 – šis ir ant šviesaus fono > 4.5:1) */
+  --color-ink-muted: #5f5e66;
   --color-dark: #4a4a4a;
   --color-mist: #eff2f6;
 

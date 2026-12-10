@@ -24,7 +24,7 @@ const cards: { icon: IconName; title: string; to: string }[] = [
     <PageHero title="Tvorų, vartų ir jų priedų montavimo, remonto paslaugos" />
     <section class="bg-mist py-16">
       <div class="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <ServiceCard v-for="card in cards" :key="card.title" v-bind="card" cta="Daugiau" />
+        <ServiceCard v-for="card in cards" :key="card.title" v-bind="card" cta="Daugiau" heading-level="h2" />
       </div>
     </section>
   </div>

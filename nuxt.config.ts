@@ -15,6 +15,8 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#4a4a4a' },
+        // Google Search Console patvirtinimas (perkeltas iš senos Duda svetainės)
+        { name: 'google-site-verification', content: '20o-NykGDqUhmDA3RLc697Si58CIHGxFZSP39t20SmI' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },

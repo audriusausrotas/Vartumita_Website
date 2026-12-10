@@ -17,7 +17,7 @@ withDefaults(
     <div :class="reverse ? 'lg:order-2' : ''">
       <template v-if="title">
         <h2 class="text-2xl leading-tight font-bold text-dark sm:text-3xl">{{ title }}</h2>
-        <span class="my-6 block h-0.5 w-14 bg-brand" aria-hidden="true" />
+        <span class="my-6 block h-0.5 w-14 bg-brand-bright" aria-hidden="true" />
       </template>
       <div class="space-y-4 leading-relaxed">
         <p v-for="(p, i) in paragraphs" :key="i">{{ p }}</p>

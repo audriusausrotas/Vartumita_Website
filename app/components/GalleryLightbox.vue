@@ -60,13 +60,13 @@ const onTouchEnd = (e: TouchEvent) => {
         {{ current.alt }} · {{ (index ?? 0) + 1 }} / {{ items.length }}
       </p>
 
-      <button type="button" class="absolute top-3 right-3 grid size-11 place-items-center hover:text-brand" aria-label="Uždaryti" @click="index = null">
+      <button type="button" class="absolute top-3 right-3 grid size-11 place-items-center hover:text-brand-bright" aria-label="Uždaryti" @click="index = null">
         <BaseIcon name="close" class="size-7" />
       </button>
-      <button type="button" class="absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center hover:text-brand" aria-label="Ankstesnė" @click="step(-1)">
+      <button type="button" class="absolute top-1/2 left-2 grid size-12 -translate-y-1/2 place-items-center hover:text-brand-bright" aria-label="Ankstesnė" @click="step(-1)">
         <BaseIcon name="arrow-left" class="size-8" />
       </button>
-      <button type="button" class="absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center hover:text-brand" aria-label="Kita" @click="step(1)">
+      <button type="button" class="absolute top-1/2 right-2 grid size-12 -translate-y-1/2 place-items-center hover:text-brand-bright" aria-label="Kita" @click="step(1)">
         <BaseIcon name="arrow-right" class="size-8" />
       </button>
     </template>

@@ -21,7 +21,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`
       allowfullscreen
     />
     <div v-else class="flex size-full flex-col items-center justify-center gap-4 px-5 text-center">
-      <BaseIcon name="pin" class="size-12 text-brand" />
+      <BaseIcon name="pin" class="size-12 text-brand-bright" />
       <p class="font-semibold text-dark">{{ label }}</p>
       <div class="flex flex-wrap justify-center gap-3">
         <BaseButton variant="primary" @click="loaded = true">Rodyti žemėlapį</BaseButton>

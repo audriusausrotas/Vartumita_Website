@@ -12,9 +12,9 @@ const year = new Date().getFullYear()
       <p>Vadovas: {{ site.director }}</p>
       <p>{{ site.fullAddress }}</p>
       <p class="mt-2">
-        <a :href="site.mailHref" class="hover:text-brand">{{ site.email }}</a>
+        <a :href="site.mailHref" class="hover:underline">{{ site.email }}</a>
         <span class="mx-2 text-white/40">|</span>
-        <a :href="site.telHref" class="whitespace-nowrap hover:text-brand">{{ site.phone }}</a>
+        <a :href="site.telHref" class="whitespace-nowrap hover:underline">{{ site.phone }}</a>
       </p>
       <a
         :href="site.facebook"

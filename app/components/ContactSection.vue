@@ -13,7 +13,7 @@ const channels: { icon: IconName; label: string; value: string; href: string }[]
   <section id="susisiekti" class="py-20">
     <div class="container-page">
       <div class="flex flex-col items-center">
-        <BaseIcon name="kontaktai" class="mb-4 size-10 text-brand" />
+        <BaseIcon name="kontaktai" class="mb-4 size-10 text-brand-bright" />
         <SectionHeading eyebrow="Kontaktai" title="Susisiekite su mumis" class="mb-0!">
           Turite klausimų? Paskambinkite arba parašykite – atsakysime ir patarsime.
         </SectionHeading>
@@ -26,9 +26,9 @@ const channels: { icon: IconName; label: string; value: string; href: string }[]
           :href="item.href"
           class="group flex items-center gap-4 border-2 border-mist bg-mist/50 px-6 py-5 transition-colors hover:border-brand"
         >
-          <BaseIcon :name="item.icon" class="size-7 shrink-0 text-brand" />
+          <BaseIcon :name="item.icon" class="size-7 shrink-0 text-brand-bright" />
           <span>
-            <span class="block text-sm text-ink/70">{{ item.label }}</span>
+            <span class="block text-sm text-ink-muted">{{ item.label }}</span>
             <span class="block text-lg font-bold text-dark group-hover:text-brand">{{ item.value }}</span>
           </span>
         </a>

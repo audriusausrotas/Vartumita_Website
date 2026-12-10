@@ -40,7 +40,7 @@ const linkClass = 'text-xs font-bold tracking-wider uppercase transition-colors 
             </NuxtLink>
             <ul
               v-if="link.children"
-              class="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 border-t-2 border-brand bg-white py-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+              class="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 border-t-2 border-brand-bright bg-white py-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
             >
               <li v-for="child in link.children" :key="child.to">
                 <NuxtLink :to="child.to" class="block px-5 py-2.5 text-sm hover:bg-mist hover:text-brand" active-class="text-brand">

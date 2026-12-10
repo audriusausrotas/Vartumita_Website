@@ -25,7 +25,7 @@ const filters = [
         ]"
         @click="active = f.id"
       >
-        {{ f.title }} <span class="opacity-60">({{ f.count }})</span>
+        {{ f.title }} <span class="font-normal">({{ f.count }})</span>
       </button>
     </div>
 
