@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/* Spalvos ir šriftai – iš dabartinės vartumita.lt svetainės */
+@theme {
+  --color-brand: #ff3a22;
+  --color-brand-dark: #e02a12;
+  --color-ink: #414048;
+  --color-dark: #4a4a4a;
+  --color-mist: #eff2f6;
+
+  --font-serif: 'Noto Serif', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    /* Lipnios antraštės aukštis – kad #inkarai neatsidurtų po ja */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}

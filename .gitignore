@@ -22,3 +22,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# Paveiksliukų originalai (optimizuotos versijos – public/img, generuoja npm run images)
+images-src

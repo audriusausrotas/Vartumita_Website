@@ -1,75 +1,38 @@
-# Nuxt Minimal Starter
+# Vartumita – svetainė (vartumita.lt)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Nuxt 4 (SSR) + Tailwind CSS v4. Turinys perkeltas iš senos Duda svetainės, be kontaktų formos ir be slinkimo animacijų.
 
-## Setup
-
-Make sure to install dependencies:
+## Komandos
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev        # http://localhost:3000
+npm run build      # produkcinis build → .output/
+npm run typecheck  # vue-tsc tipų patikra
+npm run images     # paveiksliukų optimizavimas (žr. žemiau)
 ```
 
-## Development Server
+## Struktūra
 
-Start the development server on `http://localhost:3000`:
+- `app/data/` – visas turinys: `site.ts` (įmonės duomenys), `services.ts` (paslaugų puslapiai), `gallery.ts` (galerijos kategorijos), `icons.ts` (SVG ikonos)
+- `app/composables/useSite.ts` – įmonės duomenų šaltinis komponentams (vėliau – iš CRM / vartumitaServer)
+- `app/pages/[slug].vue` – vienas šablonas visiems paslaugų puslapiams (`/vartai`, `/tvoros`, …)
+- `app/components/` – bendri komponentai (`BaseButton`, `SectionHeading`, `PageHero`, `ServiceCard`, `MediaBlock`, `AppImage`, …)
+- `server/routes/sitemap.xml.ts` – sitemap
+
+## Paveiksliukai
+
+Originalai laikomi `images-src/` (į git nekeliami). `npm run images` sugeneruoja `public/img/<vardas>-<plotis>.webp`
+(3 dydžiai pagal ilgesnę kraštinę: 480 / 960 / 1600 px) ir `app/data/images.generated.json` su matmenimis.
+Komponente naudoti `<AppImage name="..." alt="..." sizes="..." />` – srcset ir width/height sudedami automatiškai.
+
+Nauja galerijos nuotrauka: įdėti į `images-src/` su kategorijos priešdėliu (pvz. `tvoros-pvz-22.jpg`) ir paleisti `npm run images`.
+
+## Paleidimas VPS
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm ci && npm run build
+PORT=3010 node .output/server/index.mjs   # arba per pm2
 ```
 
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Prieš jį – nginx su vartumita.lt domenu (proxy_pass į tą portą).
