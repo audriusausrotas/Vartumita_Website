@@ -3,10 +3,11 @@
 import type { IconName } from '~/data/icons'
 
 const site = useSite()
-const channels: { icon: IconName; label: string; value: string; href: string }[] = [
-  { icon: 'phone', label: 'Skambinkite', value: site.phone, href: site.telHref },
-  { icon: 'mail', label: 'Rašykite', value: site.email, href: site.mailHref },
-]
+const { t } = useContent()
+const channels = computed<{ icon: IconName; label: string; value: string; href: string }[]>(() => [
+  { icon: 'phone', label: t('contact.phoneLabel'), value: site.phone, href: site.telHref },
+  { icon: 'mail', label: t('contact.emailLabel'), value: site.email, href: site.mailHref },
+])
 </script>
 
 <template>
@@ -14,8 +15,8 @@ const channels: { icon: IconName; label: string; value: string; href: string }[]
     <div class="container-page">
       <div class="flex flex-col items-center">
         <BaseIcon name="kontaktai" class="mb-4 size-10 text-brand-bright" />
-        <SectionHeading eyebrow="Kontaktai" title="Susisiekite su mumis" class="mb-0!">
-          Turite klausimų? Paskambinkite arba parašykite – atsakysime ir patarsime.
+        <SectionHeading :eyebrow="t('contact.eyebrow')" :title="t('contact.title')" class="mb-0!">
+          <p class="whitespace-pre-line">{{ t('contact.text') }}</p>
         </SectionHeading>
       </div>
 

@@ -1,30 +1,36 @@
 <script setup lang="ts">
+// Tekstai – DB (raktai services.*), struktūra – čia
 import type { IconName } from '~/data/icons'
 
-usePageSeo({
-  title: 'Tvorų, vartų ir jų priedų montavimo, remonto paslaugos Kaune | Vartumita, UAB',
-  description:
-    'Vartų, tvorų gamyba ir montavimas | Vartų automatikų montavimas | Vartų automatikų remontas | Įėjimo vartelių montavimas | Kelio užtvarų montavimas',
-})
+usePageSeo('services')
+const { t } = useContent()
 
-const cards: { icon: IconName; title: string; to: string }[] = [
-  { icon: 'kiemo-vartai', title: 'Vartų gamyba ir montavimas', to: '/vartai' },
-  { icon: 'automatika', title: 'Vartų automatikų montavimas', to: '/vartai' },
-  { icon: 'remontas', title: 'Vartų, automatikų remontas', to: '/vartai' },
-  { icon: 'iejimo-varteliai', title: 'Įėjimo vartelių montavimas', to: '/iejimo-varteliai' },
-  { icon: 'tvoros', title: 'Tvorų montavimas', to: '/tvoros' },
-  { icon: 'krovimo-sistemos', title: 'Krovimo sistemų montavimas', to: '/krovimo-sistemos' },
-  { icon: 'kelio-uztvarai', title: 'Kelio užtvarų montavimas', to: '/kelio-uztvarai' },
-  { icon: 'domofonai', title: 'Domofonai ir elektroninės spynos', to: '/domofonai-ir-elektronines-spynos' },
+const cards: { id: string; icon: IconName; to: string }[] = [
+  { id: 'vartu-gamyba', icon: 'kiemo-vartai', to: '/vartai' },
+  { id: 'automatika', icon: 'automatika', to: '/vartai' },
+  { id: 'remontas', icon: 'remontas', to: '/vartai' },
+  { id: 'iejimo-varteliai', icon: 'iejimo-varteliai', to: '/iejimo-varteliai' },
+  { id: 'tvoros', icon: 'tvoros', to: '/tvoros' },
+  { id: 'krovimo-sistemos', icon: 'krovimo-sistemos', to: '/krovimo-sistemos' },
+  { id: 'kelio-uztvarai', icon: 'kelio-uztvarai', to: '/kelio-uztvarai' },
+  { id: 'domofonai', icon: 'domofonai', to: '/domofonai-ir-elektronines-spynos' },
 ]
 </script>
 
 <template>
   <div>
-    <PageHero title="Tvorų, vartų ir jų priedų montavimo, remonto paslaugos" />
+    <PageHero :title="t('services.title')" />
     <section class="bg-mist py-16">
       <div class="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <ServiceCard v-for="card in cards" :key="card.title" v-bind="card" cta="Daugiau" heading-level="h2" />
+        <ServiceCard
+          v-for="card in cards"
+          :key="card.id"
+          :icon="card.icon"
+          :to="card.to"
+          :title="t(`services.cards.${card.id}`)"
+          cta="Daugiau"
+          heading-level="h2"
+        />
       </div>
     </section>
   </div>

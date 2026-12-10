@@ -10,12 +10,14 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
 
 const isServicePath = computed(() => route.path === '/paslaugos' || services.some((s) => route.path === `/${s.slug}`))
 
-const links = [
+// Paslaugų pavadinimai meniu – DB (service.<slug>.navTitle)
+const { t } = useContent()
+const links = computed(() => [
   { to: '/', label: 'Pradinis' },
-  { to: '/paslaugos', label: 'Paslaugos', children: services.map((s) => ({ to: `/${s.slug}`, label: s.navTitle })) },
+  { to: '/paslaugos', label: 'Paslaugos', children: services.map((s) => ({ to: `/${s.slug}`, label: t(`service.${s.slug}.navTitle`) })) },
   { to: '/galerija', label: 'Galerija' },
   { to: '/kontaktai', label: 'Kontaktai' },
-]
+])
 const linkClass = 'text-xs font-bold tracking-wider uppercase transition-colors hover:text-brand'
 </script>
 

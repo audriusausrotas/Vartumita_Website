@@ -3,18 +3,23 @@ import type { IconName } from '~/data/icons'
 
 definePageMeta({ contactSection: false })
 
+usePageSeo('contacts')
 const site = useSite()
+const { t } = useContent()
 
-usePageSeo({
-  title: 'Kontaktai | Vartumita, UAB',
-  description: `Vadovas: ${site.director} | El. paštas: ${site.email} | Telefonas: ${site.phone} | Adresas: ${site.address.street} (${site.address.district}), ${site.address.postalCode} ${site.address.city}`,
-})
-
-const items: { icon: IconName; label: string; value: string; href?: string }[] = [
-  { icon: 'phone', label: 'Telefonas', value: site.phone, href: site.telHref },
-  { icon: 'mail', label: 'El. paštas', value: site.email, href: site.mailHref },
-  { icon: 'pin', label: 'Adresas', value: `${site.address.street} (${site.address.district}), ${site.address.city}` },
-]
+const items = computed<{ icon: IconName; label: string; value: string; href?: string }[]>(() =>
+  [
+    { icon: 'phone' as const, label: t('contacts.phoneLabel'), value: site.phone, href: site.telHref },
+    { icon: 'mail' as const, label: t('contacts.emailLabel'), value: site.email, href: site.mailHref },
+    {
+      icon: 'pin' as const,
+      label: t('contacts.addressLabel'),
+      value: [site.address.street + (site.address.district ? ` (${site.address.district})` : ''), site.address.city]
+        .filter((part) => part.trim())
+        .join(', '),
+    },
+  ].filter((item) => item.value),
+)
 </script>
 
 <template>
@@ -33,6 +38,6 @@ const items: { icon: IconName; label: string; value: string; href?: string }[] =
     </section>
 
     <!-- Rekvizitai – footer'yje, čia nekartojam -->
-    <MapEmbed :query="site.mapQuery" :label="site.fullAddress" />
+    <MapEmbed v-if="site.mapQuery" :query="site.mapQuery" :label="site.fullAddress" />
   </div>
 </template>

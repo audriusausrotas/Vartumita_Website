@@ -1,14 +1,27 @@
 <script setup lang="ts">
-import { galleryCategories, galleryItems } from '~/data/gallery'
+import { galleryCategories, galleryImages, type GalleryItem } from '~/data/gallery'
+
+// Kategorijų pavadinimai – DB (gallery.categories.<id>); jie ir nuotraukų aprašymai (alt)
+const { t } = useContent()
+const categoryTitle = (id: string) => t(`gallery.categories.${id}`)
+const galleryItems = computed<GalleryItem[]>(() => galleryImages.map((img) => ({ ...img, alt: categoryTitle(img.category) })))
 
 const active = ref<string>('visi')
-const items = computed(() => (active.value === 'visi' ? galleryItems : galleryItems.filter((i) => i.category === active.value)))
+const items = computed(() =>
+  active.value === 'visi' ? galleryItems.value : galleryItems.value.filter((i) => i.category === active.value),
+)
 const openIndex = ref<number | null>(null)
 
-const filters = [
-  { id: 'visi', title: 'Visi', count: galleryItems.length },
-  ...galleryCategories.map((c) => ({ id: c.id, title: c.title, count: galleryItems.filter((i) => i.category === c.id).length })),
-].filter((f) => f.count > 0)
+const filters = computed(() =>
+  [
+    { id: 'visi', title: t('gallery.allLabel'), count: galleryImages.length },
+    ...galleryCategories.map((c) => ({
+      id: c.id,
+      title: categoryTitle(c.id),
+      count: galleryImages.filter((i) => i.category === c.id).length,
+    })),
+  ].filter((f) => f.count > 0),
+)
 </script>
 
 <template>

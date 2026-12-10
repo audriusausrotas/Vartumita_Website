@@ -1,14 +1,21 @@
-/** Puslapio <title>, aprašymas, canonical ir Open Graph – visur vienodai. */
-export const usePageSeo = (seo: { title: string; description: string }) => {
+/**
+ * Puslapio <title>, aprašymas, canonical ir Open Graph – visur vienodai.
+ * prefix – tekstų raktų pradžia: 'home' → home.seo.title / home.seo.description (redaguojama nustatymuose).
+ */
+export const usePageSeo = (prefix: string) => {
+  const { t } = useContent()
   const route = useRoute()
   const { siteUrl } = useRuntimeConfig().public
   const url = `${siteUrl}${route.path === '/' ? '/' : route.path.replace(/\/$/, '')}`
 
+  const title = () => t(`${prefix}.seo.title`)
+  const description = () => t(`${prefix}.seo.description`)
+
   useSeoMeta({
-    title: seo.title,
-    description: seo.description,
-    ogTitle: seo.title,
-    ogDescription: seo.description,
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
     ogType: 'website',
     ogUrl: url,
     ogImage: `${siteUrl}/og.jpg`,
