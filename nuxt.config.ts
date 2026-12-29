@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     // Vartumitos sistemos (Platforma) tekstai. Serveryje – vietinis adresas: NUXT_CONTENT_URL (/etc/tinklapiai/vartumita.env)
-    contentUrl: 'https://vartumita-go.mtsoft-apps.lt/api/website/content',
+    contentUrl: 'https://vartumita.mtsoft-apps.lt/api/website/content',
     public: {
       // Naudojama canonical, OG ir sitemap absoliutiems adresams
       siteUrl: 'https://www.vartumita.lt',
