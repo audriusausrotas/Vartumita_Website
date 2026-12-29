@@ -26,8 +26,8 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // Vartumitos DB (tekstai – kolekcija websiteContent). Tik serveryje; nustatoma NUXT_MONGODB_URI (.env / pm2)
-    mongodbUri: '',
+    // Vartumitos sistemos (Platforma) tekstai. Serveryje – vietinis adresas: NUXT_CONTENT_URL (/etc/tinklapiai/vartumita.env)
+    contentUrl: 'https://vartumita-go.mtsoft-apps.lt/api/website/content',
     public: {
       // Naudojama canonical, OG ir sitemap absoliutiems adresams
       siteUrl: 'https://www.vartumita.lt',

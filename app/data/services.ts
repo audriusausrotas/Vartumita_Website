@@ -1,6 +1,6 @@
 // Paslaugų puslapių struktūra: kokie puslapiai, ikonos, nuotraukos. Tekstai – DB (raktai service.<slug>.*),
 // redaguojami Vartumitos nustatymuose. Kiekvienas įrašas = vienas puslapis /<slug> (pages/[slug].vue).
-// Naujas puslapis: įrašas čia + jo laukai vartumitaServer/data/websiteFields.ts.
+// Naujas puslapis: įrašas čia + jo laukai Platformos clients/vartumita/website.json.
 
 import type { IconName } from './icons'
 

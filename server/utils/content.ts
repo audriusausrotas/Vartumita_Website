@@ -1,34 +1,18 @@
-import { MongoClient } from 'mongodb'
-
-// Svetainės tekstai – tiesiai iš Vartumitos DB (kolekcija websiteContent, viena eilutė).
-// Juos redaguoja Vartumitos sistema (Nustatymai → Svetainės tekstai); laukų sąrašas ir numatytieji –
-// vartumitaServer/data/websiteFields.ts, serveris paleidžiamas įrašo trūkstamus. Čia – tik skaitymas.
+// Svetainės tekstai – iš Vartumitos sistemos (Platforma, modulis „website“): Nustatymai → Svetainė. Laukų sąrašas ir numatytieji –
+// Platformos clients/vartumita/website.json. Čia – tik skaitymas.
 
 export type ContentTree = Record<string, unknown>
 
-let client: MongoClient | null = null
-let connecting: Promise<MongoClient> | null = null
-// Paskutiniai sėkmingai nuskaityti tekstai: jei DB trumpam nepasiekiama, rodomi jie, o ne klaida
+// Paskutiniai sėkmingai nuskaityti tekstai: jei sistema trumpam nepasiekiama, rodomi jie, o ne klaida
 let lastGood: ContentTree | null = null
 
-const getClient = (uri: string) => {
-  if (client) return Promise.resolve(client)
-  connecting ??= MongoClient.connect(uri, { serverSelectionTimeoutMS: 3000, maxPoolSize: 5 })
-    .then((c) => (client = c))
-    .finally(() => (connecting = null))
-  return connecting
-}
-
-/** Visi tekstai (values objektas). Kiekvienam puslapiui – šviežias skaitymas, kad pakeitimai matytųsi iš karto. */
+/** Visi tekstai (medis pagal raktą). Kiekvienam puslapiui – šviežias skaitymas, kad pakeitimai matytųsi iš karto. */
 export async function readContent(): Promise<ContentTree> {
-  const { mongodbUri } = useRuntimeConfig()
-  if (!mongodbUri) throw createError({ statusCode: 500, statusMessage: 'Nenurodytas NUXT_MONGODB_URI' })
-
+  const { contentUrl } = useRuntimeConfig()
   try {
-    const db = (await getClient(mongodbUri)).db()
-    const doc = await db.collection('websiteContent').findOne({}, { projection: { values: 1 } })
-    if (!doc?.values) throw new Error('websiteContent tuščias – paleiskite vartumitaServer (jis įrašo numatytuosius tekstus)')
-    lastGood = doc.values as ContentTree
+    const body = await $fetch<{ success?: boolean; data?: ContentTree; message?: string }>(contentUrl, { timeout: 3000, retry: 1 })
+    if (!body?.success || !body.data) throw new Error(body?.message || 'netikėtas atsakymas')
+    lastGood = body.data
     return lastGood
   } catch (error) {
     console.error('[content] nepavyko nuskaityti tekstų:', error instanceof Error ? error.message : error)

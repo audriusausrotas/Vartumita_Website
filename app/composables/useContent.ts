@@ -1,5 +1,5 @@
 // Svetainės tekstai iš DB (server/api/content). Kraunami vieną kartą app.vue (useSiteContentLoad), o puslapiai ir
-// komponentai juos skaito per useContent() pagal raktą – tie patys raktai kaip vartumitaServer/data/websiteFields.ts.
+// komponentai juos skaito per useContent() pagal raktą – tie patys raktai kaip Platformos clients/vartumita/website.json.
 
 type ContentTree = Record<string, unknown>
 const KEY = 'site-content'
@@ -14,7 +14,7 @@ export const useContent = () => {
   const { data } = useNuxtData<ContentTree>(KEY)
 
   const warn = (key: string) => {
-    if (import.meta.dev) console.warn(`[content] nėra teksto „${key}“ – ar jis yra vartumitaServer/data/websiteFields.ts?`)
+    if (import.meta.dev) console.warn(`[content] nėra teksto „${key}“ – ar jis yra Platformos clients/vartumita/website.json?`)
   }
 
   /** Vienos eilutės / ilgesnis tekstas */

@@ -1,0 +1,50 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build website
+        run: npm run build
+
+      # Serveryje tinklapį įdiegia site-receive.sh (Platformos projektas, deploy/): naujai versijai nepasileidus pats grąžina ankstesnę.
+      # Versijos ir būklė – Platformos valdymo skyde, „Tinklapiai“.
+      - name: Deploy to VPS
+        env:
+          VPS_IP: ${{ secrets.VPS_IP }}
+          VPS_USERNAME: ${{ secrets.VPS_USERNAME }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          # viešas serverio raktas (ne paslaptis): jungiamasi tik prie šio serverio
+          SERVER_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPATRwABL1SKjGt80WrtCsZgRxsU6jHc8yBiheDeG0Vh
+        run: |
+          version=$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}
+          cp "$(node -p process.execPath)" .output/node
+          tar -C .output -czf "$RUNNER_TEMP/tinklapis.tar.gz" node server public
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" | tr -d '\r' >~/.ssh/vps
+          printf '%s %s\n' "$VPS_IP" "$SERVER_KEY" >~/.ssh/known_hosts
+          code=0
+          ssh -i ~/.ssh/vps -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "$VPS_USERNAME@$VPS_IP" "SSH_ORIGINAL_COMMAND=$version /usr/local/lib/platforma/site-receive.sh vartumita" \
+            <"$RUNNER_TEMP/tinklapis.tar.gz" || code=$?
+          rm -f ~/.ssh/vps
+          [[ $code != 255 ]] || echo "::error::Prie serverio neprisijungta – patikrinkite VPS_IP (naujas serveris) ir VPS_SSH_KEY"
+          exit "$code"
