@@ -60,6 +60,9 @@ const FRESH_MS = 3000
 let last: Content = merge({ fields: {}, pages: [] })
 let asked = 0
 let current: Promise<Content> | null = null
+let failed = false
+/** Platformai stringant lankytojas ilgiau nelaukia: gauna paskutinį turimą turinį */
+const WAIT_MS = 1000
 
 export async function readContent(event: H3Event): Promise<Content> {
   setHeader(event, 'cache-control', 'no-store')
@@ -72,17 +75,20 @@ export async function readContent(event: H3Event): Promise<Content> {
       throw createError({ statusCode: status === 403 ? 403 : 503, statusMessage: status === 403 ? 'Preview expired' : 'Preview unavailable' })
     }
   }
-  if (current) return current
-  if (Date.now() - asked < FRESH_MS) return last
-  current = load()
-    .then((content) => (last = content))
+  if (!current && Date.now() - asked < FRESH_MS) return last
+  current ??= load()
+    .then((content) => {
+      failed = false
+      return (last = content)
+    })
     .catch((error) => {
-      console.error('[content] nepavyko nuskaityti turinio:', error instanceof Error ? error.message : error)
+      if (!failed) console.error('[content] nepavyko nuskaityti turinio:', error instanceof Error ? error.message : error)
+      failed = true
       return last
     })
     .finally(() => {
       asked = Date.now()
       current = null
     })
-  return current
+  return Promise.race([current, new Promise<Content>((done) => setTimeout(() => done(last), WAIT_MS))])
 }

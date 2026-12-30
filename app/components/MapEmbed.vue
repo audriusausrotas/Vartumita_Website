@@ -17,7 +17,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`
       :title="`Žemėlapis: ${label}`"
       class="size-full border-0"
       loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
+      referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen
     />
     <div v-else class="flex size-full flex-col items-center justify-center gap-4 px-5 text-center">

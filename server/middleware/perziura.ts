@@ -4,6 +4,8 @@ export default defineEventHandler((event) => {
   setHeaders(event, {
     'content-security-policy': `frame-ancestors ${useRuntimeConfig(event).public.platformUrl}`,
     'x-robots-tag': 'noindex',
+    // žetonas adrese – kitiems tinklapiams (žemėlapis, nuorodos) jo nesiųsti
+    'referrer-policy': 'same-origin',
     'cache-control': 'no-store',
   })
 })
