@@ -1,25 +1,10 @@
 // Blokai, iš kurių dedami puslapiai. Vienas blokas – įrašas čia (kokius laukus klientas redaguoja) ir <type>.vue šalia (kaip jis atrodo;
 // laukai ateina kaip props). Naujas blokas: pridėti abu ir įkelti – Platforma jį pamatys pati.
-import type { IconName } from '../data/icons'
+import { blockIcons } from '../data/blockIcons'
 import { DARK_BACKGROUND } from '../utils/spalvos'
 import type { BlockDef, Field } from '../svetaine/tipai'
 
-const iconLabels: Partial<Record<IconName, string>> = {
-  'garazo-vartai': 'Garažo vartai',
-  'kiemo-vartai': 'Kiemo vartai',
-  'pramoniniai-vartai': 'Pramoniniai vartai',
-  'greitaeigiai-vartai': 'Greitaeigiai vartai',
-  'krovimo-sistemos': 'Krovimo sistemos',
-  'iejimo-varteliai': 'Įėjimo varteliai',
-  automatika: 'Automatika',
-  'kelio-uztvarai': 'Kelio užtvarai',
-  domofonai: 'Domofonai',
-  remontas: 'Remontas',
-  tvoros: 'Tvoros',
-  kontaktai: 'Pokalbis',
-}
-
-const icon: Field = { key: 'icon', label: 'Ikona', type: 'select', options: Object.entries(iconLabels).map(([id, label]) => ({ id, label })) }
+const icon: Field = { key: 'icon', label: 'Ikona', type: 'select', options: blockIcons }
 const eyebrow: Field = { key: 'eyebrow', label: 'Užrašas virš antraštės', type: 'text' }
 const title: Field = { key: 'title', label: 'Antraštė', type: 'text' }
 const text: Field = { key: 'text', label: 'Tekstas', type: 'rich' }

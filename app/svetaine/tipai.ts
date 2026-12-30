@@ -29,6 +29,8 @@ export interface Choice {
   label: string
   color?: string
   sketch?: string[]
+  /** Ikonos piešinys (<svg …>); puslapis vietoj id gauna jį patį */
+  icon?: string
 }
 
 export interface Field {

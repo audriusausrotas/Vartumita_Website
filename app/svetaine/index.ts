@@ -31,7 +31,9 @@ const fill = (defs: Field[], data: Data): Data =>
   Object.fromEntries(
     defs.map((field) => {
       const value = data[field.key] ?? empty(field)
-      return [field.key, field.fields && Array.isArray(value) ? value.map((item) => fill(field.fields!, item as Data)) : value]
+      // puslapiui – pats pasirinktos ikonos piešinys
+      const icon = field.options?.find((option) => option.id === value)?.icon
+      return [field.key, icon ?? (field.fields && Array.isArray(value) ? value.map((item) => fill(field.fields!, item as Data)) : value)]
     }),
   )
 

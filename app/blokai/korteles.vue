@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { IconName } from '../data/icons'
 import type { RichNode } from '../svetaine/tipai'
 
 const props = defineProps<{
@@ -11,7 +10,7 @@ const props = defineProps<{
   perRow: string
   background: string
   button: string
-  items: { title: string; icon: IconName; text: string; link: string }[]
+  items: { title: string; icon: string; text: string; link: string }[]
   tight?: boolean
 }>()
 const heading = computed(() => !!(props.eyebrow || props.title || props.text.length || props.contactLine))
@@ -30,7 +29,7 @@ const colors = useBackground(() => props.background)
       <!-- eilutės: ikona kairėje, visa eilutė – nuoroda -->
       <ul v-if="look === 'rows'" class="grid gap-x-14 lg:grid-cols-2">
         <li v-for="(card, i) in items" :key="i" class="group relative flex items-start gap-6 border-b border-dark/20 py-7">
-          <BaseIcon :name="card.icon" class="mt-1 h-10 w-12 shrink-0 text-brand-bright" />
+          <BlockIcon :svg="card.icon" class="mt-1 h-10 w-12 shrink-0 text-brand-bright" />
           <div class="min-w-0 flex-1">
             <component :is="title ? 'h3' : 'h2'" class="text-xl leading-snug font-bold text-dark">
               <CardLink v-if="card.link" :link="card.link">{{ card.title }}</CardLink>
@@ -57,7 +56,7 @@ const colors = useBackground(() => props.background)
       <!-- spalvotos plytelės -->
       <ul v-else-if="look === 'tiles'" :class="['grid gap-3 sm:grid-cols-2', perRow === '4' ? 'lg:grid-cols-4' : 'lg:grid-cols-3']">
         <li v-for="(card, i) in items" :key="i" class="group relative flex min-h-56 flex-col bg-[#3a3b40] p-7 text-white transition-colors hover:bg-(--accent,#ff3a22)">
-          <BaseIcon :name="card.icon" class="h-11 w-14 self-start" />
+          <BlockIcon :svg="card.icon" class="h-11 w-14 self-start" />
           <component :is="title ? 'h3' : 'h2'" class="mt-auto pt-8 text-xl leading-snug font-bold">
             <CardLink v-if="card.link" :link="card.link">{{ card.title }}</CardLink>
             <template v-else>{{ card.title }}</template>
