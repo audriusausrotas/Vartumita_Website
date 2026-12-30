@@ -5,10 +5,10 @@ const { t } = useContent()
 </script>
 
 <template>
-  <p class="leading-relaxed">
+  <p>
     {{ t('contactLine.call') }}
-    <a :href="site.telHref" class="font-semibold whitespace-nowrap text-brand hover:underline">{{ site.phone }}</a>
+    <a :href="site.telHref" class="font-bold whitespace-nowrap text-dark transition-colors hover:text-brand-bright">{{ site.phone }}</a>
     {{ t('contactLine.write') }}
-    <a :href="site.mailHref" class="font-semibold text-brand hover:underline">{{ site.email }}</a>
+    <a :href="site.mailHref" class="font-bold text-dark transition-colors hover:text-brand-bright">{{ site.email }}</a>
   </p>
 </template>

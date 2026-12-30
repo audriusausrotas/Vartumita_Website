@@ -2,9 +2,11 @@
 import { galleryCategories, galleryImages, type GalleryItem } from '~/data/gallery'
 
 // Kategorijų pavadinimai – DB (gallery.categories.<id>); jie ir nuotraukų aprašymai (alt)
-const { t } = useContent()
+const { t, images } = useContent()
 const categoryTitle = (id: string) => t(`gallery.categories.${id}`)
-const galleryItems = computed<GalleryItem[]>(() => galleryImages.map((img) => ({ ...img, alt: categoryTitle(img.category) })))
+const galleryItems = computed<GalleryItem[]>(() =>
+  images('gallery', galleryImages).map(({ src, alt, category = '' }) => ({ src, category, alt: alt || categoryTitle(category) })),
+)
 
 const active = ref<string>('visi')
 const items = computed(() =>
@@ -14,11 +16,11 @@ const openIndex = ref<number | null>(null)
 
 const filters = computed(() =>
   [
-    { id: 'visi', title: t('gallery.allLabel'), count: galleryImages.length },
+    { id: 'visi', title: t('gallery.allLabel'), count: galleryItems.value.length },
     ...galleryCategories.map((c) => ({
       id: c.id,
       title: categoryTitle(c.id),
-      count: galleryImages.filter((i) => i.category === c.id).length,
+      count: galleryItems.value.filter((i) => i.category === c.id).length,
     })),
   ].filter((f) => f.count > 0),
 )
@@ -33,8 +35,8 @@ const filters = computed(() =>
         type="button"
         :aria-pressed="active === f.id"
         :class="[
-          'border-2 px-4 py-2 text-sm font-semibold transition-colors',
-          active === f.id ? 'border-brand bg-brand text-white' : 'border-mist bg-white hover:border-brand',
+          'min-h-11 border px-5 py-2 text-base font-bold transition-colors',
+          active === f.id ? 'border-brand-bright bg-brand-bright text-white' : 'border-dark bg-white text-dark hover:border-brand-bright hover:bg-brand-bright hover:text-white',
         ]"
         @click="active = f.id"
       >
@@ -43,7 +45,7 @@ const filters = computed(() =>
     </div>
 
     <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-      <li v-for="(item, i) in items" :key="item.name">
+      <li v-for="(item, i) in items" :key="item.src">
         <button
           type="button"
           class="group block aspect-square w-full overflow-hidden bg-mist"
@@ -51,9 +53,9 @@ const filters = computed(() =>
           @click="openIndex = i"
         >
           <AppImage
-            :name="item.name"
+            :src="item.src"
             :alt="item.alt"
-            sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 50vw"
+            sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw"
             class="size-full object-cover transition-transform duration-200 group-hover:scale-105"
           />
         </button>

@@ -9,7 +9,7 @@ const { t } = useContent()
 
     <section class="py-16">
       <div class="container-page">
-        <div class="mx-auto mb-12 max-w-3xl space-y-3 text-center leading-relaxed">
+        <div class="mx-auto mb-12 max-w-4xl space-y-3 text-center">
           <p class="whitespace-pre-line">{{ t('gallery.text') }}</p>
           <ContactLine />
         </div>

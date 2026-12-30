@@ -4,6 +4,7 @@
 withDefaults(
   defineProps<{
     title: string
+    /** /img/… arba /media/… */
     image?: string
     as?: 'h1' | 'h2'
     /** Pirmas ekrane – nuotrauką krauti iškart */
@@ -17,11 +18,11 @@ withDefaults(
   <section
     :class="[
       'relative isolate overflow-hidden bg-dark text-white',
-      image ? 'py-28 sm:py-36' : 'py-12 sm:py-16',
+      image ? 'py-32 sm:py-40' : 'py-12 sm:py-14',
     ]"
   >
     <template v-if="image">
-      <AppImage :name="image" alt="" :priority="priority" class="absolute inset-0 -z-10 size-full object-cover" />
+      <AppImage :src="image" alt="" :priority="priority" class="absolute inset-0 -z-10 size-full object-cover" />
       <div class="absolute inset-0 -z-10 bg-black/50" />
     </template>
 
@@ -30,13 +31,13 @@ withDefaults(
       <component
         :is="as"
         :class="[
-          'mx-auto max-w-4xl leading-tight',
-          image ? 'text-3xl font-bold sm:text-5xl' : 'text-3xl sm:text-4xl',
+          'mx-auto max-w-5xl',
+          image ? 'text-4xl leading-snug font-bold sm:text-5xl sm:leading-[1.6]' : 'text-4xl leading-tight sm:text-5xl',
         ]"
       >
         {{ title }}
       </component>
-      <div v-if="$slots.default" class="mt-8 flex flex-wrap justify-center gap-4">
+      <div v-if="$slots.default" class="mt-9 flex flex-wrap justify-center gap-4">
         <slot />
       </div>
     </div>

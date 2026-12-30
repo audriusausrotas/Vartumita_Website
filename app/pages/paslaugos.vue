@@ -28,7 +28,7 @@ const cards: { id: string; icon: IconName; to: string }[] = [
           :icon="card.icon"
           :to="card.to"
           :title="t(`services.cards.${card.id}`)"
-          cta="Daugiau"
+          :cta="t('common.details', 'Daugiau')"
           heading-level="h2"
         />
       </div>

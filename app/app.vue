@@ -4,10 +4,15 @@ const { error } = await useSiteContentLoad()
 if (error.value) throw createError({ statusCode: 503, statusMessage: 'Svetainė laikinai nepasiekiama', fatal: true })
 
 const site = useSite()
+const { t } = useContent()
 const { siteUrl } = useRuntimeConfig().public
 
 // Struktūrizuoti įmonės duomenys Google'ui (adresas, telefonas, veiklos sritis)
+// Pagrindinė spalva (Platformoje – „Bendri tekstai“); be jos – main.css
+const color = computed(() => t('theme.color', ''))
+
 useHead({
+  htmlAttrs: { style: () => (/^#[0-9a-f]{6}$/.test(color.value) ? `--accent: ${color.value}` : undefined) },
   script: [
     {
       type: 'application/ld+json',
@@ -31,7 +36,7 @@ useHead({
           },
           areaServed: 'LT',
           sameAs: site.facebook ? [site.facebook] : [],
-        }),
+        }).replaceAll('<', '\\u003c'),
     },
   ],
 })

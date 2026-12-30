@@ -3,7 +3,9 @@
 import type { IconName } from '~/data/icons'
 
 usePageSeo('home')
-const { t, list } = useContent()
+const { t, list, images } = useContent()
+const heroImage = computed(() => images('home.hero', [ownImage('vartai-tvoros-kelio-uztvarai-7')])[0]?.src)
+const fencesImage = computed(() => images('home.fences', [ownImage('vartai-tvoros-kelio-uztvarai-1')])[0]?.src)
 
 const gateCards: { id: string; icon: IconName; to: string }[] = [
   { id: 'garazo-vartai', icon: 'garazo-vartai', to: '/vartai#garazo-vartai' },
@@ -24,8 +26,8 @@ const serviceCards: { id: string; icon: IconName; to: string }[] = [
 
 <template>
   <div>
-    <PageHero :title="t('home.hero.title')" image="vartai-tvoros-kelio-uztvarai-1" priority>
-      <BaseButton to="/kontaktai" variant="primary" size="lg">{{ t('home.hero.button') }}</BaseButton>
+    <PageHero :title="t('home.hero.title')" :image="heroImage" priority>
+      <BaseButton to="/kontaktai" variant="primary">{{ t('home.hero.button') }}</BaseButton>
     </PageHero>
 
     <section class="py-20">
@@ -34,7 +36,7 @@ const serviceCards: { id: string; icon: IconName; to: string }[] = [
           <div class="space-y-4">
             <p v-for="(p, i) in list('home.about.paragraphs')" :key="i">{{ p }}</p>
           </div>
-          <BaseButton to="/paslaugos" class="mt-8 min-w-44">{{ t('home.about.button') }}</BaseButton>
+          <BaseButton to="/paslaugos" class="mt-10 min-w-65">{{ t('home.about.button') }}</BaseButton>
         </SectionHeading>
       </div>
     </section>
@@ -43,7 +45,7 @@ const serviceCards: { id: string; icon: IconName; to: string }[] = [
       <div class="container-page">
         <SectionHeading :eyebrow="t('home.gates.eyebrow')" :title="t('home.gates.title')">
           <p class="mx-auto max-w-xl">{{ t('home.gates.text') }}</p>
-          <ContactLine class="mx-auto mt-2 max-w-xl" />
+          <ContactLine class="mx-auto mt-1 max-w-xl" />
         </SectionHeading>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <ServiceCard
@@ -52,7 +54,7 @@ const serviceCards: { id: string; icon: IconName; to: string }[] = [
             :icon="card.icon"
             :to="card.to"
             :title="t(`home.gateCards.${card.id}`)"
-            cta="Plačiau"
+            :cta="t('common.more', 'Plačiau')"
           />
         </div>
       </div>
@@ -69,14 +71,14 @@ const serviceCards: { id: string; icon: IconName; to: string }[] = [
             :to="card.to"
             :title="t(`home.serviceCards.${card.id}.title`)"
             :text="t(`home.serviceCards.${card.id}.text`)"
-            cta="Plačiau"
+            :cta="t('common.more', 'Plačiau')"
           />
         </div>
       </div>
     </section>
 
-    <PageHero :title="t('home.fences.title')" image="vartai-tvoros-kelio-uztvarai-7" as="h2">
-      <BaseButton to="/tvoros" variant="primary" size="lg">{{ t('home.fences.button') }}</BaseButton>
+    <PageHero :title="t('home.fences.title')" :image="fencesImage" as="h2">
+      <BaseButton to="/tvoros" variant="primary">{{ t('home.fences.button') }}</BaseButton>
     </PageHero>
   </div>
 </template>

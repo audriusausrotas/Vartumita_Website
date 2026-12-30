@@ -1,15 +1,11 @@
-// Galerijos kategorijos. Nuotraukos parenkamos pagal failo vardo pradžią iš images.generated.json,
-// todėl naujai nuotraukai užtenka įdėti ją į images-src/ ir paleisti `npm run images`.
-// Kategorijų pavadinimai – DB (gallery.categories.<id>), redaguojami Vartumitos nustatymuose.
+// Galerijos kategorijos ir pradinės nuotraukos (parenkamos pagal failo vardo pradžią iš images.generated.json). Galerija ir kategorijų
+// pavadinimai redaguojami Platformoje: images.gallery, gallery.categories.<id>. Pakeitus pradines nuotraukas – atnaujinti ir Platformos
+// clients/vartumita/website.json.
 
+import { ownImageSrc } from '../utils/ownImageSrc'
 import images from './images.generated.json'
 
-export interface GalleryCategory {
-  id: string
-  prefix: string
-}
-
-export const galleryCategories: GalleryCategory[] = [
+export const galleryCategories: { id: string; prefix: string }[] = [
   { id: 'garazo-vartai', prefix: 'garazo-vartu-pvz-' },
   { id: 'kiemo-vartai', prefix: 'kiemo-vartai-ir-varteliai-' },
   { id: 'pramoniniai-vartai', prefix: 'pramoniniai-vartai-pvz-' },
@@ -19,17 +15,17 @@ export const galleryCategories: GalleryCategory[] = [
 ]
 
 export interface GalleryItem {
-  name: string
+  src: string
   category: string
-  /** Aprašymas (kategorijos pavadinimas) – nustatomas GalleryGrid pagal DB tekstus */
+  /** Aprašymas; neįrašius – kategorijos pavadinimas (GalleryGrid) */
   alt: string
 }
 
 const num = (name: string) => Number(name.match(/(\d+)$/)?.[1] ?? 0)
 
-export const galleryImages: Omit<GalleryItem, 'alt'>[] = galleryCategories.flatMap((cat) =>
+export const galleryImages = galleryCategories.flatMap((cat) =>
   Object.keys(images)
     .filter((name) => name.startsWith(cat.prefix))
     .sort((a, b) => num(a) - num(b))
-    .map((name) => ({ name, category: cat.id })),
+    .map((name) => ({ src: ownImageSrc(name), category: cat.id })),
 )

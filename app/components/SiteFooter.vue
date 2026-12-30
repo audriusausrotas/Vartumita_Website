@@ -4,29 +4,30 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="bg-dark text-sm text-white/90">
-    <div class="container-page py-12 text-center leading-relaxed">
-      <p class="mb-2 font-bold text-white">{{ site.name }}</p>
+  <footer class="bg-dark text-[17px] text-white">
+    <div class="container-page py-14 text-center leading-7">
+      <p class="mb-2 text-lg font-bold">{{ site.name }}</p>
       <p>Įmonės kodas: {{ site.companyCode }}</p>
       <p>PVM mokėtojo kodas: {{ site.vatCode }}</p>
       <p>Vadovas: {{ site.director }}</p>
       <p>{{ site.fullAddress }}</p>
       <p class="mt-2">
-        <a :href="site.mailHref" class="hover:underline">{{ site.email }}</a>
+        <a :href="site.mailHref" class="transition-colors hover:text-brand-bright">{{ site.email }}</a>
         <span class="mx-2 text-white/40">|</span>
-        <a :href="site.telHref" class="whitespace-nowrap hover:underline">{{ site.phone }}</a>
+        <a :href="site.telHref" class="whitespace-nowrap transition-colors hover:text-brand-bright">{{ site.phone }}</a>
       </p>
       <a
+        v-if="site.facebook"
         :href="site.facebook"
         target="_blank"
         rel="noopener"
-        class="mx-auto mt-6 grid size-9 place-items-center rounded-full bg-white text-dark transition-colors hover:bg-brand hover:text-white"
+        class="mx-auto mt-7 grid size-10 place-items-center rounded-full bg-mist text-dark transition-colors hover:bg-brand-bright hover:text-white"
         aria-label="Vartumita Facebook puslapis"
       >
         <BaseIcon name="facebook" class="size-5" />
       </a>
     </div>
-    <div class="border-t border-white/10 py-4 text-center text-xs text-white/70">
+    <div class="border-t border-white/10 py-4 text-center text-sm text-white/80">
       © {{ year }} {{ site.name }}. Visos teisės saugomos.
     </div>
   </footer>

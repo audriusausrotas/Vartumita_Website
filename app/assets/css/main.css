@@ -2,12 +2,10 @@
 
 /* Spalvos ir šriftai – iš dabartinės vartumita.lt svetainės */
 @theme {
-  /* brand – tekstui ir mygtukams (kontrastas su baltu 5.07:1, WCAG AA);
-     brand-bright – firminė ryški raudona tik dekoracijoms (ikonos, linijos), tekstui per blyški (3.57:1) */
-  --color-brand: #d42a13;
-  --color-brand-dark: #b4220f;
-  --color-brand-bright: #ff3a22;
-  --color-ink: #414048;
+  /* brand-bright – firminė spalva (keičiama Platformoje: theme.color → --accent, app.vue); brand – tamsesnė smulkiam tekstui */
+  --color-brand-bright: var(--accent, #ff3a22);
+  --color-brand: color-mix(in srgb, var(--accent, #ff3a22) 82%, black);
+  --color-ink: #4a4a4a;
   /* Antraeilis tekstas (vietoj text-ink/70 – šis ir ant šviesaus fono > 4.5:1) */
   --color-ink-muted: #5f5e66;
   --color-dark: #4a4a4a;
@@ -20,12 +18,12 @@
 @layer base {
   html {
     /* Lipnios antraštės aukštis – kad #inkarai neatsidurtų po ja */
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-white font-sans text-[17px] leading-8 text-ink antialiased;
   }
 
   h1,
@@ -40,5 +38,5 @@
 }
 
 @utility container-page {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[1250px] px-5 sm:px-8;
 }

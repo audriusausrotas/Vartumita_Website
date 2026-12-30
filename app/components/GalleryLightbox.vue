@@ -47,8 +47,8 @@ const onTouchEnd = (e: TouchEvent) => {
     <template v-if="current">
       <div class="flex size-full items-center justify-center p-4 sm:p-14" @click.self="index = null">
         <AppImage
-          :key="current.name"
-          :name="current.name"
+          :key="current.src"
+          :src="current.src"
           :alt="current.alt"
           sizes="100vw"
           priority
@@ -56,7 +56,7 @@ const onTouchEnd = (e: TouchEvent) => {
         />
       </div>
 
-      <p class="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-white/80">
+      <p class="absolute bottom-4 left-1/2 -translate-x-1/2 text-base text-white/80">
         {{ current.alt }} · {{ (index ?? 0) + 1 }} / {{ items.length }}
       </p>
 

@@ -12,23 +12,24 @@ npm run typecheck  # vue-tsc tipų patikra
 npm run images     # paveiksliukų optimizavimas (žr. žemiau)
 ```
 
-## Tekstai
+## Turinys
 
-Visi tekstai, kontaktai, rekvizitai ir SEO pavadinimai/aprašymai redaguojami Vartumitos sistemoje (Platforma, Nustatymai → Svetainė).
-Laukų sąrašas ir numatytieji tekstai – Platformos `clients/vartumita/website.json`.
+Visi tekstai, nuotraukos, galerija, skelbimas viršuje, pagrindinė spalva, kontaktai, rekvizitai ir SEO redaguojami Vartumitos sistemoje
+(Platforma, „Tinklapis“). Laukų sąrašas ir numatytosios reikšmės – Platformos `clients/vartumita/website.json`.
 
 Svetainė juos skaito (`server/utils/content.ts` → `/api/content`) kiekvieno puslapio užkrovimo metu, be cache – pakeitimas matosi iškart.
 Jei sistema trumpam nepasiekiama, rodomi paskutiniai sėkmingai nuskaityti tekstai; jei jų dar nėra (procesas ką tik paleistas) –
 503 „Svetainė laikinai nepasiekiama“ (noindex).
 
-Komponentuose: `const { t, list } = useContent()` → `t('home.hero.title')`, `list('home.about.paragraphs')`.
+Komponentuose: `const { t, list, images } = useContent()` → `t('home.hero.title')`, `list('home.about.paragraphs')`,
+`images('home.hero', [ownImage('…')])` (antras parametras – svetainės nuotraukos, kol Platformoje tokio lauko nėra).
 Naujas tekstas: pridėti lauką `website.json` (Platformoje), tada naudoti jo raktą svetainėje.
 
 Nustatymas: `NUXT_CONTENT_URL` – tekstų adresas (`…/api/website/content`), numatytas – `nuxt.config.ts`.
 
 ## Struktūra
 
-- `app/data/` – struktūra, ne tekstai: `services.ts` (paslaugų puslapių nuotraukos, ikonos), `gallery.ts` (galerijos kategorijos ir nuotraukos), `icons.ts` (SVG ikonos)
+- `app/data/` – struktūra, ne tekstai: `services.ts` (paslaugų puslapių pradinės nuotraukos, ikonos), `gallery.ts` (galerijos kategorijos ir pradinės nuotraukos), `icons.ts` (SVG ikonos)
 - `app/composables/useContent.ts`, `useSite.ts`, `usePageSeo.ts` – tekstai, įmonės duomenys ir SEO iš DB
 - `app/pages/[slug].vue` – vienas šablonas visiems paslaugų puslapiams (`/vartai`, `/tvoros`, …)
 - `app/components/` – bendri komponentai (`BaseButton`, `SectionHeading`, `PageHero`, `ServiceCard`, `MediaBlock`, `AppImage`, …)
@@ -36,11 +37,14 @@ Nustatymas: `NUXT_CONTENT_URL` – tekstų adresas (`…/api/website/content`), 
 
 ## Paveiksliukai
 
+Įkeltos Platformoje – `/media/…` (`server/routes/media` paima jas iš Platformos). Svetainės pačios – čia:
+
 Originalai laikomi `images-src/` (į git nekeliami). `npm run images` sugeneruoja `public/img/<vardas>-<plotis>.webp`
 (3 dydžiai pagal ilgesnę kraštinę: 480 / 960 / 1600 px) ir `app/data/images.generated.json` su matmenimis.
-Komponente naudoti `<AppImage name="..." alt="..." sizes="..." />` – srcset ir width/height sudedami automatiškai.
+Komponente naudoti `<AppImage :src="..." alt="..." sizes="..." />` – srcset ir width/height sudedami automatiškai.
 
-Nauja galerijos nuotrauka: įdėti į `images-src/` su kategorijos priešdėliu (pvz. `tvoros-pvz-22.jpg`) ir paleisti `npm run images`.
+Naujas galerijos nuotraukas paprasčiau įkelti Platformoje. Pakeitus pradines nuotraukas čia, atnaujinti ir Platformos
+`clients/vartumita/website.json`.
 
 ## Diegimas
 

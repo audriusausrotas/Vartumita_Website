@@ -12,10 +12,10 @@ withDefaults(
 </script>
 
 <template>
-  <header :class="['mb-10 max-w-3xl', align === 'center' ? 'mx-auto text-center' : '']">
-    <p v-if="eyebrow" class="mb-3 font-serif text-sm font-bold text-brand">{{ eyebrow }}</p>
-    <component :is="as" class="text-3xl leading-tight font-bold text-dark sm:text-4xl">{{ title }}</component>
-    <div v-if="$slots.default" class="mt-5 leading-relaxed text-ink/90">
+  <header :class="['mb-12 max-w-4xl', align === 'center' ? 'mx-auto text-center' : '']">
+    <p v-if="eyebrow" class="mb-4 font-serif text-lg font-bold text-brand-bright">{{ eyebrow }}</p>
+    <component :is="as" class="text-3xl leading-snug font-bold text-dark sm:text-[38px]">{{ title }}</component>
+    <div v-if="$slots.default" class="mt-7">
       <slot />
     </div>
   </header>

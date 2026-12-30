@@ -1,13 +1,11 @@
 <script setup lang="ts">
-// Optimizuotas paveiksliukas iš public/img (generuoja `npm run images`):
-// srcset iš kelių webp dydžių + width/height, kad puslapis nešokinėtų kraunantis.
+// Optimizuotas paveiksliukas: srcset iš kelių dydžių + width/height, kad puslapis nešokinėtų kraunantis.
+// Svetainės nuotraukos – iš public/img (generuoja `npm run images`), įkeltos Platformoje – /media/… (server/routes/media).
 import images from '~/data/images.generated.json'
-
-type ImageName = keyof typeof images
 
 const props = withDefaults(
   defineProps<{
-    name: string
+    src: string
     alt: string
     /** Kokio pločio bus paveiksliukas ekrane – pagal tai naršyklė renkasi dydį */
     sizes?: string
@@ -17,22 +15,36 @@ const props = withDefaults(
   { sizes: '100vw', priority: false },
 )
 
-const meta = computed(() => images[props.name as ImageName])
-const largest = computed(() => meta.value?.widths.at(-1))
-
-if (import.meta.dev && !meta.value) console.warn(`[AppImage] nėra paveiksliuko „${props.name}“ – paleiskite npm run images`)
-
-const srcset = computed(() => meta.value?.widths.map((w) => `/img/${props.name}-${w}.webp ${w}w`).join(', '))
+const picture = computed(() => {
+  const media = props.src.match(/^\/media\/[a-z0-9]+-(\d+)x(\d+)\.jpg$/)
+  if (media) {
+    const [width, height] = [Number(media[1]), Number(media[2])]
+    const srcset = [480, 960].filter((w) => w < width).map((w) => `${props.src}?w=${w} ${w}w`)
+    return { src: props.src, width, height, srcset: [...srcset, `${props.src} ${width}w`].join(', ') }
+  }
+  const name = props.src.match(/^\/img\/(.+)-\d+\.webp$/)?.[1] ?? ''
+  const own = (images as Record<string, { width: number; height: number; widths: number[] }>)[name]
+  if (!own) {
+    if (import.meta.dev) console.warn(`[AppImage] nėra paveiksliuko „${props.src}“ – paleiskite npm run images`)
+    return null
+  }
+  return {
+    src: `/img/${name}-${own.widths.at(-1)}.webp`,
+    width: own.width,
+    height: own.height,
+    srcset: own.widths.map((w) => `/img/${name}-${w}.webp ${w}w`).join(', '),
+  }
+})
 </script>
 
 <template>
   <img
-    v-if="meta"
-    :src="`/img/${name}-${largest}.webp`"
-    :srcset="srcset"
+    v-if="picture"
+    :src="picture.src"
+    :srcset="picture.srcset"
     :sizes="sizes"
-    :width="meta.width"
-    :height="meta.height"
+    :width="picture.width"
+    :height="picture.height"
     :alt="alt"
     :loading="priority ? 'eager' : 'lazy'"
     :fetchpriority="priority ? 'high' : undefined"
