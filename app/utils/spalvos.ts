@@ -23,7 +23,7 @@ const TEXT = '#1d1f24'
 export const backgroundColors = (id: string, accent: string) => {
   const color = ({ tint: mix(accent, '#ffffff', 0.12), accent, dark: DARK_BACKGROUND } as Record<string, string>)[id] ?? id
   if (!HEX.test(color)) return
-  const strong = contrast(color, '#ffffff') >= contrast(color, TEXT) ? '#ffffff' : TEXT
+  const strong = contrast(color, '#ffffff') >= 3 ? '#ffffff' : TEXT
   // blankesnis tekstas – tik jei ant šio fono dar įskaitomas
   const softer = (part: number) => (contrast(mix(strong, color, part), color) >= 4.5 ? mix(strong, color, part) : strong)
   // pagrindinė spalva ant panašaus fono nesimatytų
