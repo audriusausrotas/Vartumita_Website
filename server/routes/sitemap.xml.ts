@@ -1,10 +1,7 @@
-import { services } from '~~/app/data/services'
-
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig(event).public
-  const paths = ['/', '/paslaugos', ...services.map((s) => `/${s.slug}`), '/galerija', '/kontaktai']
-
-  const urls = paths.map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`).join('\n')
+  const { pages } = await readContent(event)
+  const urls = pages.map((p) => `  <url><loc>${siteUrl}${p.path}</loc></url>`).join('\n')
 
   setHeader(event, 'content-type', 'application/xml; charset=utf-8')
   return `<?xml version="1.0" encoding="UTF-8"?>

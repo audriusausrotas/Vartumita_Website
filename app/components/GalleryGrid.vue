@@ -1,18 +1,19 @@
 <script setup lang="ts">
-import { galleryCategories, galleryImages, type GalleryItem } from '~/data/gallery'
+import { galleryCategories, type GalleryItem } from '~/data/gallery'
+import type { SiteImage } from '../svetaine/tipai'
 
-// Kategorijų pavadinimai – DB (gallery.categories.<id>); jie ir nuotraukų aprašymai (alt)
-const { t, images } = useContent()
+// Kategorijų pavadinimai – bendri laukai (gallery.categories.<id>); jie ir nuotraukų aprašymai (alt)
+const props = defineProps<{ images: SiteImage[] }>()
+const { t } = useContent()
 const categoryTitle = (id: string) => t(`gallery.categories.${id}`)
 const galleryItems = computed<GalleryItem[]>(() =>
-  images('gallery', galleryImages).map(({ src, alt, category = '' }) => ({ src, category, alt: alt || categoryTitle(category) })),
+  props.images.map(({ src, alt, category = '' }) => ({ src, category, alt: alt || categoryTitle(category) })),
 )
 
 const active = ref<string>('visi')
 const items = computed(() =>
   active.value === 'visi' ? galleryItems.value : galleryItems.value.filter((i) => i.category === active.value),
 )
-const openIndex = ref<number | null>(null)
 
 const filters = computed(() =>
   [
@@ -44,24 +45,7 @@ const filters = computed(() =>
       </button>
     </div>
 
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-      <li v-for="(item, i) in items" :key="item.src">
-        <button
-          type="button"
-          class="group block aspect-square w-full overflow-hidden bg-mist"
-          :aria-label="`Atidaryti: ${item.alt}`"
-          @click="openIndex = i"
-        >
-          <AppImage
-            :src="item.src"
-            :alt="item.alt"
-            sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw"
-            class="size-full object-cover transition-transform duration-200 group-hover:scale-105"
-          />
-        </button>
-      </li>
-    </ul>
-
-    <GalleryLightbox v-model="openIndex" :items="items" />
+    <!-- pasikeitus kategorijai – atidaryta nuotrauka užsidaro -->
+    <PhotoGrid :key="active" :items="items" />
   </div>
 </template>

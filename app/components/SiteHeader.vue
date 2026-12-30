@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { services } from '~/data/services'
+// Puslapiai po „Paslaugos“; pavadinimai – bendras laukas service.<adresas>.navTitle
+const services = ['vartai', 'tvoros', 'krovimo-sistemos', 'kelio-uztvarai', 'domofonai-ir-elektronines-spynos', 'iejimo-varteliai']
 
 const site = useSite()
 const route = useRoute()
@@ -8,15 +9,14 @@ const menuOpen = ref(false)
 // Uždarom mobilų meniu perėjus į kitą puslapį
 watch(() => route.fullPath, () => (menuOpen.value = false))
 
-const isServicePath = computed(() => route.path === '/paslaugos' || services.some((s) => route.path === `/${s.slug}`))
+const isServicePath = computed(() => route.path === '/paslaugos' || services.some((slug) => route.path === `/${slug}`))
 
-// Paslaugų pavadinimai meniu – DB (service.<slug>.navTitle)
 const { t } = useContent()
 const links = computed(() => [
-  { to: '/', label: t('menu.home', 'Pradinis') },
-  { to: '/paslaugos', label: t('menu.services', 'Paslaugos'), children: services.map((s) => ({ to: `/${s.slug}`, label: t(`service.${s.slug}.navTitle`) })) },
-  { to: '/galerija', label: t('menu.gallery', 'Galerija') },
-  { to: '/kontaktai', label: t('menu.contacts', 'Kontaktai') },
+  { to: '/', label: t('menu.home') },
+  { to: '/paslaugos', label: t('menu.services'), children: services.map((slug) => ({ to: `/${slug}`, label: t(`service.${slug}.navTitle`) })) },
+  { to: '/galerija', label: t('menu.gallery') },
+  { to: '/kontaktai', label: t('menu.contacts') },
 ])
 const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase transition-colors duration-200 hover:text-brand-bright'
 </script>
@@ -35,7 +35,7 @@ const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase t
             <NuxtLink
               :to="link.to"
               :class="[linkClass, 'flex items-center gap-1 py-7', link.children && isServicePath ? 'text-brand-bright!' : '']"
-              active-class="text-brand-bright!"
+              exact-active-class="text-brand-bright!"
             >
               {{ link.label }}
               <BaseIcon v-if="link.children" name="chevron-down" class="size-4" />
@@ -45,7 +45,7 @@ const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase t
               class="invisible absolute top-full left-1/2 w-75 -translate-x-1/2 bg-white opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
             >
               <li v-for="child in link.children" :key="child.to">
-                <NuxtLink :to="child.to" class="block px-6 py-4 text-[17px] leading-7 font-bold text-dark transition-colors hover:bg-dark hover:text-white" active-class="bg-dark text-white!">
+                <NuxtLink :to="child.to" class="block px-6 py-4 text-[17px] leading-7 font-bold text-dark transition-colors hover:bg-dark hover:text-white" exact-active-class="bg-dark text-white!">
                   {{ child.label }}
                 </NuxtLink>
               </li>
@@ -85,7 +85,7 @@ const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase t
           <NuxtLink :to="link.to" :class="[linkClass, 'block py-3']" exact-active-class="text-brand-bright!">{{ link.label }}</NuxtLink>
           <ul v-if="link.children" class="mb-2 border-l-2 border-mist pl-4">
             <li v-for="child in link.children" :key="child.to">
-              <NuxtLink :to="child.to" class="block py-2.5 text-[17px] font-bold text-dark" active-class="text-brand-bright!">{{ child.label }}</NuxtLink>
+              <NuxtLink :to="child.to" class="block py-2.5 text-[17px] font-bold text-dark" exact-active-class="text-brand-bright!">{{ child.label }}</NuxtLink>
             </li>
           </ul>
         </li>

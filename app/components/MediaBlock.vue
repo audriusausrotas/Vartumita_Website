@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { SiteImage } from '~/composables/useContent'
+import type { RichNode, SiteImage } from '../svetaine/tipai'
 
 // Tekstas + nuotraukos dviem stulpeliais (paslaugų puslapiai). `reverse` – nuotraukos kairėje.
 withDefaults(
   defineProps<{
     title?: string
-    paragraphs: string[]
+    text: RichNode[]
     images: SiteImage[]
     alt: string
     reverse?: boolean
@@ -21,9 +21,7 @@ withDefaults(
         <h2 class="text-[28px] leading-snug font-bold text-dark sm:text-[32px]">{{ title }}</h2>
         <span class="my-6 block h-0.5 w-14 bg-brand-bright" aria-hidden="true" />
       </template>
-      <div class="space-y-4">
-        <p v-for="(p, i) in paragraphs" :key="i">{{ p }}</p>
-      </div>
+      <RichText :nodes="text" />
       <slot />
     </div>
 

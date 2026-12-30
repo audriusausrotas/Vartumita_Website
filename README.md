@@ -14,26 +14,27 @@ npm run images     # paveiksliukų optimizavimas (žr. žemiau)
 
 ## Turinys
 
-Visi tekstai, nuotraukos, galerija, skelbimas viršuje, pagrindinė spalva, kontaktai, rekvizitai ir SEO redaguojami Vartumitos sistemoje
-(Platforma, „Tinklapis“). Laukų sąrašas ir numatytosios reikšmės – Platformos `clients/vartumita/website.json`.
+Puslapiai sudėti iš blokų. Klientas juos redaguoja Vartumitos sistemoje (Platforma, „Tinklapis“): keičia tekstus ir nuotraukas, prideda,
+perkelia ir slepia blokus, kuria naujus puslapius. Kokius blokus ir laukus galima redaguoti, aprašo ši svetainė (`/platforma.json`), o
+Platforma atsiunčia tik tai, kas pakeista (`server/utils/content.ts`). Platformai neatsakant rodomas paskutinis gautas arba pradinis turinys.
+Paskelbti pakeitimai matosi per kelias sekundes. Susitarimas su Platforma – jos README „Tinklapio redaktorius“.
 
-Svetainė juos skaito (`server/utils/content.ts` → `/api/content`) kiekvieno puslapio užkrovimo metu, be cache – pakeitimas matosi iškart.
-Jei sistema trumpam nepasiekiama, rodomi paskutiniai sėkmingai nuskaityti tekstai; jei jų dar nėra (procesas ką tik paleistas) –
-503 „Svetainė laikinai nepasiekiama“ (noindex).
+**Naujas blokas:** įrašas `app/blokai/index.ts` (laukai) ir `app/blokai/<type>.vue` (išvaizda; laukai ateina kaip props). Įkėlus svetainę,
+blokas redaktoriuje atsiranda pats. **Naujas laukas** bloke – taip pat, su `default`, jei tuščias netinka.
+Puslapių ir blokų `id` bei laukų `key` nekeisti: pagal juos randami kliento pakeitimai.
 
-Komponentuose: `const { t, list, images } = useContent()` → `t('home.hero.title')`, `list('home.about.paragraphs')`,
-`images('home.hero', [ownImage('…')])` (antras parametras – svetainės nuotraukos, kol Platformoje tokio lauko nėra).
-Naujas tekstas: pridėti lauką `website.json` (Platformoje), tada naudoti jo raktą svetainėje.
-
-Nustatymas: `NUXT_CONTENT_URL` – tekstų adresas (`…/api/website/content`), numatytas – `nuxt.config.ts`.
+Nustatymai: `NUXT_CONTENT_URL` – Platformos adresas (`…/api/website/content`), `NUXT_PUBLIC_PLATFORM_URL` – kieno redaktorius gali rodyti
+peržiūrą; numatyti – `nuxt.config.ts`.
 
 ## Struktūra
 
-- `app/data/` – struktūra, ne tekstai: `services.ts` (paslaugų puslapių pradinės nuotraukos, ikonos), `gallery.ts` (galerijos kategorijos ir pradinės nuotraukos), `icons.ts` (SVG ikonos)
-- `app/composables/useContent.ts`, `useSite.ts`, `usePageSeo.ts` – tekstai, įmonės duomenys ir SEO iš DB
-- `app/pages/[slug].vue` – vienas šablonas visiems paslaugų puslapiams (`/vartai`, `/tvoros`, …)
-- `app/components/` – bendri komponentai (`BaseButton`, `SectionHeading`, `PageHero`, `ServiceCard`, `MediaBlock`, `AppImage`, …)
-- `server/routes/sitemap.xml.ts` – sitemap
+- `app/svetaine/` – aprašas Platformai: `puslapiai.ts` (puslapiai ir pradinis turinys), `laukai.ts` (bendri laukai: kontaktai, meniu, spalva)
+- `app/blokai/` – blokai
+- `app/pages/[...slug].vue` – visi puslapiai
+- `app/composables/` – `useContent` (bendri laukai: `t('company.phone')`), `useSite` (įmonės duomenys), `usePageSeo`
+- `app/data/` – ikonos, galerijos kategorijos
+- `app/plugins/perziura.client.ts`, `app/utils/perziura.ts`, `server/middleware/perziura.ts` – redaktoriaus peržiūra
+- `server/routes/` – `platforma.json`, `sitemap.xml`, `media`
 
 ## Paveiksliukai
 
@@ -43,8 +44,7 @@ Originalai laikomi `images-src/` (į git nekeliami). `npm run images` sugeneruoj
 (3 dydžiai pagal ilgesnę kraštinę: 480 / 960 / 1600 px) ir `app/data/images.generated.json` su matmenimis.
 Komponente naudoti `<AppImage :src="..." alt="..." sizes="..." />` – srcset ir width/height sudedami automatiškai.
 
-Naujas galerijos nuotraukas paprasčiau įkelti Platformoje. Pakeitus pradines nuotraukas čia, atnaujinti ir Platformos
-`clients/vartumita/website.json`.
+Naujas galerijos nuotraukas paprasčiau įkelti Platformoje.
 
 ## Diegimas
 

@@ -1,22 +1,67 @@
-// Svetainės tekstai – iš Vartumitos sistemos (Platforma, modulis „website“): Nustatymai → Svetainė. Laukų sąrašas ir numatytieji –
-// Platformos clients/vartumita/website.json. Čia – tik skaitymas.
+// Turinys: svetainės numatytasis (app/svetaine) ir ant jo – Platformoje (modulis „website“) paskelbti pakeitimai. Platformai neatsakant
+// rodomas paskutinis gautas, o jo dar nesant – numatytasis: svetainė veikia ir be Platformos.
+import { createHash } from 'node:crypto'
+import type { H3Event } from 'h3'
+import { defaults, pages, ready, schema } from '~~/app/svetaine'
+import type { Data, SitePage } from '~~/app/svetaine/tipai'
 
-export type ContentTree = Record<string, unknown>
+/** Aprašas Platformai ir jo maiša: pagal ją Platforma žino, kad svetainė pasikeitė, ir aprašą pasiima iš naujo */
+export const schemaText = JSON.stringify(schema)
+const schemaHash = createHash('sha256').update(schemaText).digest('hex')
 
-// Paskutiniai sėkmingai nuskaityti tekstai: jei sistema trumpam nepasiekiama, rodomi jie, o ne klaida
-let lastGood: ContentTree | null = null
+interface Content {
+  fields: Data
+  pages: SitePage[]
+}
 
-/** Visi tekstai (medis pagal raktą). Kiekvienam puslapiui – šviežias skaitymas, kad pakeitimai matytųsi iš karto. */
-export async function readContent(): Promise<ContentTree> {
-  const { contentUrl } = useRuntimeConfig()
-  try {
-    const body = await $fetch<{ success?: boolean; data?: ContentTree; message?: string }>(contentUrl, { timeout: 3000, retry: 1 })
-    if (!body?.success || !body.data) throw new Error(body?.message || 'netikėtas atsakymas')
-    lastGood = body.data
-    return lastGood
-  } catch (error) {
-    console.error('[content] nepavyko nuskaityti tekstų:', error instanceof Error ? error.message : error)
-    if (lastGood) return lastGood
-    throw createError({ statusCode: 503, statusMessage: 'Svetainė laikinai nepasiekiama' })
+const merge = (changes: Content): Content => {
+  const changed = new Map(changes.pages.map((page) => [page.id, page]))
+  const own = pages.map((page) => changed.get(page.id) ?? page)
+  const ids = new Set(pages.map((page) => page.id))
+  return {
+    fields: { ...defaults, ...changes.fields },
+    pages: [...own, ...changes.pages.filter((page) => !ids.has(page.id))].map(ready),
   }
+}
+
+async function load(token?: string): Promise<Content> {
+  const { contentUrl } = useRuntimeConfig()
+  const url = new URL('site', contentUrl) // …/api/website/content → …/api/website/site
+  url.searchParams.set('v', schemaHash)
+  if (token) url.searchParams.set('perziura', token)
+  const body = await $fetch<{ success?: boolean; data?: Content; message?: string }>(url.href, { timeout: 4000, retry: 0 })
+  if (!body?.success || !Array.isArray(body.data?.pages)) throw new Error(body?.message || 'netikėtas atsakymas')
+  return merge(body.data)
+}
+
+// Vienam puslapiui turinio prireikia kelis kartus (laukai, puslapis), todėl Platformos klausiama ne dažniau kaip kas FRESH_MS
+const FRESH_MS = 3000
+let last: Content = merge({ fields: {}, pages: [] })
+let asked = 0
+let current: Promise<Content> | null = null
+
+export async function readContent(event: H3Event): Promise<Content> {
+  setHeader(event, 'cache-control', 'no-store')
+  const token = getQuery(event).perziura
+  if (typeof token === 'string' && token) {
+    try {
+      return await load(token)
+    } catch (error) {
+      const status = (error as { statusCode?: number }).statusCode
+      throw createError({ statusCode: status === 403 ? 403 : 503, statusMessage: status === 403 ? 'Preview expired' : 'Preview unavailable' })
+    }
+  }
+  if (current) return current
+  if (Date.now() - asked < FRESH_MS) return last
+  current = load()
+    .then((content) => (last = content))
+    .catch((error) => {
+      console.error('[content] nepavyko nuskaityti turinio:', error instanceof Error ? error.message : error)
+      return last
+    })
+    .finally(() => {
+      asked = Date.now()
+      current = null
+    })
+  return current
 }

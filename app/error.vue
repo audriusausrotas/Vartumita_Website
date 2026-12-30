@@ -3,9 +3,9 @@ import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
 const notFound = computed(() => props.error.statusCode === 404)
-// Tekstų iš DB nėra (DB nepasiekiama) – be antraštės / footer'io, kad nebūtų tuščių laukų
-const hasContent = computed(() => !!useNuxtData('site-content').data.value)
-const title = computed(() => (notFound.value ? 'Puslapis nerastas' : hasContent.value ? 'Įvyko klaida' : 'Svetainė laikinai nepasiekiama'))
+// Bendrų laukų nėra (nebegalioja peržiūra) – be antraštės / footer'io, kad nebūtų tuščių vietų
+const hasContent = computed(() => !!useNuxtData('site').data.value)
+const title = computed(() => (notFound.value ? 'Puslapis nerastas' : hasContent.value ? 'Įvyko klaida' : 'Peržiūra nebegalioja'))
 
 useSeoMeta({ title: () => `${title.value} | Vartumita`, robots: 'noindex' })
 </script>
@@ -19,7 +19,7 @@ useSeoMeta({ title: () => `${title.value} | Vartumita`, robots: 'noindex' })
   <main v-else class="grid min-h-dvh place-items-center bg-dark px-5 text-center text-white">
     <div>
       <h1 class="text-3xl">{{ title }}</h1>
-      <p class="mt-4 text-white/80">Pabandykite po kelių minučių.</p>
+      <p class="mt-4 text-white/80">Atnaujinkite redaktoriaus langą.</p>
     </div>
   </main>
 </template>

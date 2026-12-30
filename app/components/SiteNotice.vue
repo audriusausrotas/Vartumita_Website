@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Skelbimas svetainės viršuje, pvz. apie šventinį darbo laiką (Platformoje – „Bendri tekstai“); tuščias nerodomas
 const { t } = useContent()
-const text = computed(() => t('notice.text', ''))
+const text = computed(() => t('notice.text'))
 </script>
 
 <template>

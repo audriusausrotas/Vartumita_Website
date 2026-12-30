@@ -1,9 +1,8 @@
 <script setup lang="ts">
-// Vienas mygtukas visai svetainei: vidinė nuoroda (to), išorinė / tel: / mailto: (href) arba <button>.
+// Vienas mygtukas visai svetainei: nuoroda (puslapis „/…“, vieta „#…“, svetimas adresas, tel: ar mailto:) arba <button>.
 const props = withDefaults(
   defineProps<{
-    to?: string
-    href?: string
+    link?: string
     variant?: 'primary' | 'outline' | 'light'
   }>(),
   { variant: 'outline' },
@@ -20,14 +19,14 @@ const classes = computed(() => [
   'inline-flex min-h-13.5 min-w-50 items-center justify-center gap-2 border px-8 py-3 text-center text-[17px] leading-tight font-bold transition-colors duration-200',
   variants[props.variant],
 ])
-const external = computed(() => !!props.href && /^https?:/.test(props.href))
+const external = computed(() => /^https?:/.test(props.link ?? ''))
 </script>
 
 <template>
-  <NuxtLink v-if="to" :to="to" :class="classes"><slot /></NuxtLink>
+  <NuxtLink v-if="link?.startsWith('/')" :to="link" :class="classes"><slot /></NuxtLink>
   <a
-    v-else-if="href"
-    :href="href"
+    v-else-if="link"
+    :href="link"
     :class="classes"
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noopener' : undefined"

@@ -25,7 +25,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`
       <p class="font-semibold text-dark">{{ label }}</p>
       <div class="flex flex-wrap justify-center gap-3">
         <BaseButton variant="primary" @click="loaded = true">Rodyti žemėlapį</BaseButton>
-        <BaseButton :href="mapsHref">Atidaryti Google Maps</BaseButton>
+        <BaseButton :link="mapsHref">Atidaryti Google Maps</BaseButton>
       </div>
     </div>
   </div>

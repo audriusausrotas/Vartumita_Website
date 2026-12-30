@@ -1,8 +1,7 @@
 import { telHref } from '~/data/site'
 
 /**
- * Įmonės duomenys (Nustatymai → Svetainės tekstai → Kontaktai ir rekvizitai). Getteriai – kad šablonuose
- * reikšmės būtų reaktyvios ir visada imamos iš ką tik nuskaitytų DB tekstų.
+ * Įmonės duomenys (Platformoje – „Kontaktai ir rekvizitai“). Getteriai – kad šablonuose reikšmės būtų reaktyvios.
  */
 export const useSite = () => {
   const { t } = useContent()

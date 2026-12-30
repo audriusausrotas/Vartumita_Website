@@ -1,15 +1,15 @@
 <script setup lang="ts">
-// Tekstai iš DB – prieš piešiant bet kurį puslapį. Nepavyko (DB nepasiekiama ir dar nieko neturim) – klaidos puslapis.
-const { error } = await useSiteContentLoad()
-if (error.value) throw createError({ statusCode: 503, statusMessage: 'Svetainė laikinai nepasiekiama', fatal: true })
+// Bendri laukai – prieš piešiant bet kurį puslapį. Klaida galima tik redaktoriaus peržiūroje (nebegalioja žetonas).
+const { error } = await useSiteLoad()
+if (error.value) throw createError({ statusCode: error.value.statusCode ?? 503, message: 'Peržiūra nepasiekiama', fatal: true })
 
 const site = useSite()
 const { t } = useContent()
 const { siteUrl } = useRuntimeConfig().public
 
 // Struktūrizuoti įmonės duomenys Google'ui (adresas, telefonas, veiklos sritis)
-// Pagrindinė spalva (Platformoje – „Bendri tekstai“); be jos – main.css
-const color = computed(() => t('theme.color', ''))
+// Pagrindinė spalva (bendras laukas)
+const color = computed(() => t('theme.color'))
 
 useHead({
   htmlAttrs: { style: () => (/^#[0-9a-f]{6}$/.test(color.value) ? `--accent: ${color.value}` : undefined) },

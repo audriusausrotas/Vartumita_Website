@@ -1,8 +1,6 @@
 <script setup lang="ts">
 // Nuotraukos peržiūra per visą ekraną. Natūralus <dialog>: Esc uždaro, fokusas lieka viduje.
-import type { GalleryItem } from '~/data/gallery'
-
-const props = defineProps<{ items: GalleryItem[] }>()
+const props = defineProps<{ items: { src: string; alt: string }[] }>()
 const index = defineModel<number | null>({ required: true })
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')

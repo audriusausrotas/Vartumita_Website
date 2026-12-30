@@ -1,6 +1,4 @@
-// Galerijos kategorijos ir pradinės nuotraukos (parenkamos pagal failo vardo pradžią iš images.generated.json). Galerija ir kategorijų
-// pavadinimai redaguojami Platformoje: images.gallery, gallery.categories.<id>. Pakeitus pradines nuotraukas – atnaujinti ir Platformos
-// clients/vartumita/website.json.
+// Galerijos kategorijos ir pradinės nuotraukos (parenkamos pagal failo vardo pradžią iš images.generated.json).
 
 import { ownImageSrc } from '../utils/ownImageSrc'
 import images from './images.generated.json'

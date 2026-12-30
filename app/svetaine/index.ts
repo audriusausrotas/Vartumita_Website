@@ -1,0 +1,46 @@
+import { blocks } from '../blokai'
+import { fields, groups } from './laukai'
+import { pages } from './puslapiai'
+import type { Block, Data, Field, SitePage } from './tipai'
+
+export { blocks, fields, groups, pages }
+
+/** Visas aprašas – jį skaito Platforma (server/routes/platforma.json.get.ts) */
+export const schema = {
+  groups,
+  fields,
+  blocks,
+  pages,
+  // adresai, kurių naujas puslapis užimti negali
+  reserved: ['/api', '/media', '/img', '/sitemap', '/robots'],
+}
+
+const empty = (field: Field): unknown => {
+  if (field.default !== undefined) return field.default
+  if (field.type === 'bool') return false
+  if (field.type === 'select') return field.options?.[0]?.id ?? ''
+  return ['rich', 'images', 'group'].includes(field.type) ? [] : ''
+}
+
+/** Visi laukai su reikšmėmis: ko nėra – numatytoji (pvz. bloke, papildytame nauju lauku) */
+const fill = (defs: Field[], data: Data): Data =>
+  Object.fromEntries(
+    defs.map((field) => {
+      const value = data[field.key] ?? empty(field)
+      return [field.key, field.fields && Array.isArray(value) ? value.map((item) => fill(field.fields!, item as Data)) : value]
+    }),
+  )
+
+/** Puslapis rodymui: tik svetainės mokami blokai, visi jų laukai užpildyti */
+export const ready = (page: SitePage): SitePage => ({
+  id: page.id,
+  path: page.path,
+  title: page.title,
+  seo: page.seo,
+  blocks: page.blocks.flatMap((block): Block[] => {
+    const def = blocks.find((b) => b.type === block.type)
+    return def ? [{ id: block.id, type: block.type, data: fill(def.fields, block.data) }] : []
+  }),
+})
+
+export const defaults: Data = fill(fields, {})
