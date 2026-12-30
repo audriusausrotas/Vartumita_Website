@@ -2,7 +2,7 @@
 // rodomas paskutinis gautas, o jo dar nesant – numatytasis: svetainė veikia ir be Platformos.
 import { createHash } from 'node:crypto'
 import type { H3Event } from 'h3'
-import { ARTICLES, defaults, pages, ready, schema } from '~~/app/svetaine'
+import { defaults, pages, ready, schema } from '~~/app/svetaine'
 import type { ArticleCard, Data, MenuLink, SitePage } from '~~/app/svetaine/tipai'
 
 /** Aprašas Platformai ir jo maiša: pagal ją Platforma žino, kad svetainė pasikeitė, ir aprašą pasiima iš naujo */
@@ -18,7 +18,7 @@ interface Changes extends Content {
   hidden?: string[]
 }
 
-/** Meniu be punktų į puslapius, kurių nėra (nepaskelbtas, ištrintas, straipsniai – kol nė vieno nėra) */
+/** Meniu be punktų į puslapius, kurių nėra (nepaskelbtas, paslėptas, ištrintas) */
 const menu = (items: MenuLink[], pages: SitePage[]): MenuLink[] => {
   const exists = (link: string) => !link.startsWith('/') || pages.some((page) => page.path === link.replace(/[?#].*$/, ''))
   return items
@@ -26,17 +26,14 @@ const menu = (items: MenuLink[], pages: SitePage[]): MenuLink[] => {
     .filter((item) => (item.link ? exists(item.link) : item.children.length))
 }
 
-/** preview – redaktorius mato ir dar tuščią straipsnių puslapį */
-const merge = (changes: Changes, preview = false): Content => {
+const merge = (changes: Changes): Content => {
   const changed = new Map(changes.pages.map((page) => [page.id, page]))
   const ids = new Set(pages.map((page) => page.id))
   const all = [...pages.map((page) => changed.get(page.id) ?? page), ...changes.pages.filter((page) => !ids.has(page.id))]
     .filter((page) => !changes.hidden?.includes(page.id))
     .map(ready)
-  // lankytojams rodomi puslapiai: ne paslėpti, o straipsnių – kai yra bent vienas; pagal juos ir meniu
-  const listed = all.filter((page) => !page.off && (page.path !== ARTICLES || all.some((other) => other.article && !other.off)))
   const fields: Data = { ...defaults, ...changes.fields }
-  return { fields: { ...fields, menu: menu(fields.menu as MenuLink[], listed) }, pages: preview ? all : listed }
+  return { fields: { ...fields, menu: menu(fields.menu as MenuLink[], all.filter((page) => !page.off)) }, pages: all }
 }
 
 /** Straipsnių sąrašas: naujausi – pradžioje */
@@ -53,7 +50,7 @@ async function load(token?: string): Promise<Content> {
   if (token) url.searchParams.set('perziura', token)
   const body = await $fetch<{ success?: boolean; data?: Changes; message?: string }>(url.href, { timeout: 4000, retry: 0 })
   if (!body?.success || !Array.isArray(body.data?.pages)) throw new Error(body?.message || 'netikėtas atsakymas')
-  return merge(body.data, !!token)
+  return merge(body.data)
 }
 
 // Vienam puslapiui turinio prireikia kelis kartus (laukai, puslapis), todėl Platformos klausiama ne dažniau kaip kas FRESH_MS
