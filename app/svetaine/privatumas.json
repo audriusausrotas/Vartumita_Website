@@ -59,7 +59,7 @@
   {
     "kind": "p",
     "lines": [
-      [{"text": "„Google“ žemėlapis įkeliamas tik jums paspaudus „Rodyti žemėlapį“ arba sutikus slapukų juostoje. Tada „Google“ gauna jūsų IP adresą ir gali įrašyti savo slapukų."}]
+      [{"text": "„Google“ žemėlapis įkeliamas atidarius puslapį, kuriame jis yra. Tada „Google“ gauna jūsų IP adresą ir gali įrašyti savo slapukų. Kai tinklapyje rodoma slapukų juosta, žemėlapis įkeliamas tik jums sutikus arba paspaudus „Rodyti žemėlapį“."}]
     ]
   },
   {

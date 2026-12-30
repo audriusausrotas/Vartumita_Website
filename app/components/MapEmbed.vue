@@ -1,11 +1,10 @@
 <script setup lang="ts">
-// Google žemėlapis kraunamas tik paspaudus arba sutikus slapukų juostoje: iki tol – jokių Google slapukų ir lėto iframe,
-// todėl svetainei slapukų juosta nebūtina.
+// Google žemėlapis kraunamas iškart; įjungus slapukų juostą – tik lankytojui sutikus arba paspaudus mygtuką
 const props = defineProps<{ query: string; label: string }>()
 
-const { allowed } = useCookieConsent()
+const { enabled, allowed } = useCookieConsent()
 const clicked = ref(false)
-const loaded = computed(() => clicked.value || allowed.value)
+const loaded = computed(() => !enabled.value || allowed.value || clicked.value)
 const q = encodeURIComponent(props.query)
 const embedSrc = `https://www.google.com/maps?q=${q}&z=15&output=embed`
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`
