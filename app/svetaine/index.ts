@@ -41,6 +41,7 @@ export const ready = (page: SitePage): SitePage => ({
   path: page.path,
   title: page.title,
   seo: page.seo,
+  ...(page.off && { off: true }),
   ...(page.article && { article: true, date: page.date, cover: page.cover }),
   blocks: page.blocks.flatMap((block): Block[] => {
     const def = blocks.find((b) => b.type === block.type)

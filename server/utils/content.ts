@@ -33,15 +33,16 @@ const merge = (changes: Changes, preview = false): Content => {
   const all = [...pages.map((page) => changed.get(page.id) ?? page), ...changes.pages.filter((page) => !ids.has(page.id))]
     .filter((page) => !changes.hidden?.includes(page.id))
     .map(ready)
-  const shown = preview || all.some((page) => page.article) ? all : all.filter((page) => page.path !== ARTICLES)
+  // lankytojams rodomi puslapiai: ne paslėpti, o straipsnių – kai yra bent vienas; pagal juos ir meniu
+  const listed = all.filter((page) => !page.off && (page.path !== ARTICLES || all.some((other) => other.article && !other.off)))
   const fields: Data = { ...defaults, ...changes.fields }
-  return { fields: { ...fields, menu: menu(fields.menu as MenuLink[], shown) }, pages: shown }
+  return { fields: { ...fields, menu: menu(fields.menu as MenuLink[], listed) }, pages: preview ? all : listed }
 }
 
 /** Straipsnių sąrašas: naujausi – pradžioje */
 export const articleCards = ({ pages }: Content): ArticleCard[] =>
   pages
-    .filter((page) => page.article)
+    .filter((page) => page.article && !page.off)
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
     .map(({ path, title, date, seo, cover }) => ({ path, title, date, text: seo.description, image: cover?.[0] }))
 

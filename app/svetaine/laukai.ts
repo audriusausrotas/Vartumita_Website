@@ -120,7 +120,7 @@ export const fields: Field[] = [
     label: 'Meniu punktai',
     type: 'group',
     max: 8,
-    hint: 'Punktas į nepaskelbtą puslapį lankytojams nerodomas. „Straipsniai“ atsiranda paskelbus pirmą straipsnį',
+    hint: 'Punktas į paslėptą ar nepaskelbtą puslapį lankytojams nerodomas. „Straipsniai“ atsiranda paskelbus pirmą straipsnį',
     default: [
       { title: 'Pradinis', link: '/' },
       {
