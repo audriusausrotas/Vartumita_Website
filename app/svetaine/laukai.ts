@@ -1,10 +1,13 @@
-// Visam tinklapiui bendri laukai (Platformoje – „Visam tinklapiui“) ir jų numatytosios reikšmės. Skaitoma per useContent(): t('company.phone').
+// Visam tinklapiui bendri laukai ir jų numatytosios reikšmės. Skaitoma per useContent(): t('company.phone').
+import { fonts } from './sriftai'
 import type { Field } from './tipai'
 
+// look – Platformoje „Išvaizda ir meniu“, kitos skiltys – „Įmonės duomenys“
 export const groups = [
+  { id: 'isvaizda', title: 'Spalva ir šriftai', path: '/', look: true },
+  { id: 'meniu', title: 'Meniu', path: '/', look: true },
   { id: 'imone', title: 'Kontaktai ir rekvizitai', path: '/kontaktai' },
-  { id: 'bendri', title: 'Bendri tekstai ir spalva', path: '/' },
-  { id: 'meniu', title: 'Meniu', path: '/' },
+  { id: 'bendri', title: 'Bendri tekstai', path: '/' },
   { id: 'galerija', title: 'Galerijos kategorijos', path: '/galerija' },
 ]
 
@@ -58,14 +61,6 @@ export const fields: Field[] = [
     default: '',
     hint: 'Pvz. „Gruodžio 24–26 d. nedirbame“. Tuščias – nerodomas',
   },
-  {
-    key: 'theme.color',
-    group: 'bendri',
-    label: 'Pagrindinė spalva',
-    type: 'color',
-    default: '#ff3a22',
-    hint: 'Mygtukai, ikonos, meniu',
-  },
   { key: 'contact.eyebrow', group: 'bendri', label: 'Kontaktų bloko užrašas virš antraštės', type: 'text', default: 'Kontaktai' },
   {
     key: 'contact.title',
@@ -109,43 +104,55 @@ export const fields: Field[] = [
     required: true,
     hint: 'Geriausia 1200 × 630',
   },
-  { key: 'menu.home', group: 'meniu', label: 'Meniu – pradinis', type: 'text', default: 'Pradinis', required: true },
-  { key: 'menu.services', group: 'meniu', label: 'Meniu – paslaugos', type: 'text', default: 'Paslaugos', required: true },
-  { key: 'menu.gallery', group: 'meniu', label: 'Meniu – galerija', type: 'text', default: 'Galerija', required: true },
-  { key: 'menu.contacts', group: 'meniu', label: 'Meniu – kontaktai', type: 'text', default: 'Kontaktai', required: true },
-  { key: 'service.vartai.navTitle', group: 'meniu', label: 'Paslaugos – vartai', type: 'text', default: 'Vartai', required: true },
-  { key: 'service.tvoros.navTitle', group: 'meniu', label: 'Paslaugos – tvoros', type: 'text', default: 'Tvoros', required: true },
   {
-    key: 'service.krovimo-sistemos.navTitle',
-    group: 'meniu',
-    label: 'Paslaugos – krovimo sistemos',
-    type: 'text',
-    default: 'Krovimo sistemos',
-    required: true,
+    key: 'theme.color',
+    group: 'isvaizda',
+    label: 'Pagrindinė spalva',
+    type: 'color',
+    default: '#ff3a22',
+    hint: 'Mygtukai, ikonos, meniu',
   },
+  { key: 'theme.headingFont', group: 'isvaizda', label: 'Antraščių šriftas', type: 'select', options: fonts, default: 'noto-serif' },
+  { key: 'theme.textFont', group: 'isvaizda', label: 'Teksto šriftas', type: 'select', options: fonts, default: 'source-sans' },
   {
-    key: 'service.kelio-uztvarai.navTitle',
+    key: 'menu',
     group: 'meniu',
-    label: 'Paslaugos – kelio užtvarai',
-    type: 'text',
-    default: 'Kelio užtvarai',
-    required: true,
-  },
-  {
-    key: 'service.domofonai-ir-elektronines-spynos.navTitle',
-    group: 'meniu',
-    label: 'Paslaugos – domofonai',
-    type: 'text',
-    default: 'Domofonai ir elektroninės spynos',
-    required: true,
-  },
-  {
-    key: 'service.iejimo-varteliai.navTitle',
-    group: 'meniu',
-    label: 'Paslaugos – įėjimo varteliai',
-    type: 'text',
-    default: 'Įėjimo varteliai',
-    required: true,
+    label: 'Meniu punktai',
+    type: 'group',
+    max: 8,
+    hint: 'Punktas į nepaskelbtą puslapį lankytojams nerodomas. „Straipsniai“ atsiranda paskelbus pirmą straipsnį',
+    default: [
+      { title: 'Pradinis', link: '/' },
+      {
+        title: 'Paslaugos',
+        link: '/paslaugos',
+        children: [
+          { title: 'Vartai', link: '/vartai' },
+          { title: 'Tvoros', link: '/tvoros' },
+          { title: 'Krovimo sistemos', link: '/krovimo-sistemos' },
+          { title: 'Kelio užtvarai', link: '/kelio-uztvarai' },
+          { title: 'Domofonai ir elektroninės spynos', link: '/domofonai-ir-elektronines-spynos' },
+          { title: 'Įėjimo varteliai', link: '/iejimo-varteliai' },
+        ],
+      },
+      { title: 'Galerija', link: '/galerija' },
+      { title: 'Straipsniai', link: '/straipsniai' },
+      { title: 'Kontaktai', link: '/kontaktai' },
+    ],
+    fields: [
+      { key: 'title', label: 'Pavadinimas', type: 'text', required: true },
+      { key: 'link', label: 'Nuoroda', type: 'link' },
+      {
+        key: 'children',
+        label: 'Išsiskleidžiantys punktai',
+        type: 'group',
+        max: 15,
+        fields: [
+          { key: 'title', label: 'Pavadinimas', type: 'text', required: true },
+          { key: 'link', label: 'Nuoroda', type: 'link', required: true },
+        ],
+      },
+    ],
   },
   { key: 'gallery.allLabel', group: 'galerija', label: 'Filtras: visos nuotraukos', type: 'text', default: 'Visi' },
   { key: 'gallery.categories.garazo-vartai', group: 'galerija', label: 'Garažo vartai', type: 'text', default: 'Garažo vartai' },

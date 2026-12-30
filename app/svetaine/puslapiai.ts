@@ -1,13 +1,12 @@
 // Svetainės puslapiai ir jų pradinis turinys. Klientui pakeitus puslapį Platformoje, rodomas jo variantas, o šis – kol nekeistas.
-// keys – iš kurių senųjų laukų paimti reikšmes, pakeistas dar iki blokų.
 import { galleryImages } from '../data/gallery'
 import { ownImageSrc } from '../utils/ownImageSrc'
-import type { PageDef, RichNode, SiteImage } from './tipai'
+import type { SitePage, RichNode, SiteImage } from './tipai'
 
 const own = (name: string): SiteImage => ({ src: ownImageSrc(name) })
 const p = (...paragraphs: string[]): RichNode[] => paragraphs.map((text) => ({ kind: 'p', lines: [[{ text }]] }))
 
-export const pages: PageDef[] = [
+export const pages: SitePage[] = [
   {
     id: 'pradinis',
     path: '/',
@@ -16,7 +15,6 @@ export const pages: PageDef[] = [
       title: 'Tvoros, vartai ir jų automatikos montavimas | Vartumita, UAB',
       description: 'Vartų ir jų automatikos gamybos ir montavimo paslaugos | Garažo vartai | Kiemo vartai | Pramoniniai vartai | Greitaeigiai vartai | Įėjimo varteliai',
     },
-    keys: { title: 'home.seo.title', description: 'home.seo.description' },
     blocks: [
       {
         id: 'virsus',
@@ -27,7 +25,6 @@ export const pages: PageDef[] = [
           button: 'Susisiekite',
           link: '/kontaktai',
         },
-        keys: { title: 'home.hero.title', image: 'images.home.hero', button: 'home.hero.button' },
       },
       {
         id: 'apie',
@@ -39,7 +36,6 @@ export const pages: PageDef[] = [
           button: 'Paslaugos',
           link: '/paslaugos',
         },
-        keys: { eyebrow: 'home.about.eyebrow', title: 'home.about.title', text: 'home.about.paragraphs', button: 'home.about.button' },
       },
       {
         id: 'vartai',
@@ -59,18 +55,6 @@ export const pages: PageDef[] = [
             { title: 'Krovimo sistemos', icon: 'krovimo-sistemos', link: '/krovimo-sistemos' },
             { title: 'Įėjimo varteliai', icon: 'iejimo-varteliai', link: '/iejimo-varteliai' },
           ],
-        },
-        keys: {
-          eyebrow: 'home.gates.eyebrow',
-          title: 'home.gates.title',
-          text: 'home.gates.text',
-          button: 'common.more',
-          'items.0.title': 'home.gateCards.garazo-vartai',
-          'items.1.title': 'home.gateCards.kiemo-vartai',
-          'items.2.title': 'home.gateCards.pramoniniai-vartai',
-          'items.3.title': 'home.gateCards.greitaeigiai-vartai',
-          'items.4.title': 'home.gateCards.krovimo-sistemos',
-          'items.5.title': 'home.gateCards.iejimo-varteliai',
         },
       },
       {
@@ -109,19 +93,6 @@ export const pages: PageDef[] = [
             },
           ],
         },
-        keys: {
-          eyebrow: 'home.services.eyebrow',
-          title: 'home.services.title',
-          button: 'common.more',
-          'items.0.title': 'home.serviceCards.automatika.title',
-          'items.0.text': 'home.serviceCards.automatika.text',
-          'items.1.title': 'home.serviceCards.krovimo-sistemos.title',
-          'items.1.text': 'home.serviceCards.krovimo-sistemos.text',
-          'items.2.title': 'home.serviceCards.kelio-uztvarai.title',
-          'items.2.text': 'home.serviceCards.kelio-uztvarai.text',
-          'items.3.title': 'home.serviceCards.domofonai.title',
-          'items.3.text': 'home.serviceCards.domofonai.text',
-        },
       },
       {
         id: 'tvoros',
@@ -132,7 +103,6 @@ export const pages: PageDef[] = [
           button: 'Plačiau',
           link: '/tvoros',
         },
-        keys: { title: 'home.fences.title', image: 'images.home.fences', button: 'home.fences.button' },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -145,13 +115,11 @@ export const pages: PageDef[] = [
       title: 'Tvorų, vartų ir jų priedų montavimo, remonto paslaugos Kaune | Vartumita, UAB',
       description: 'Vartų, tvorų gamyba ir montavimas | Vartų automatikų montavimas | Vartų automatikų remontas | Įėjimo vartelių montavimas | Kelio užtvarų montavimas',
     },
-    keys: { title: 'services.seo.title', description: 'services.seo.description' },
     blocks: [
       {
         id: 'virsus',
         type: 'virsus',
         data: { title: 'Tvorų, vartų ir jų priedų montavimo, remonto paslaugos' },
-        keys: { title: 'services.title' },
       },
       {
         id: 'korteles',
@@ -171,17 +139,6 @@ export const pages: PageDef[] = [
             { title: 'Domofonai ir elektroninės spynos', icon: 'domofonai', link: '/domofonai-ir-elektronines-spynos' },
           ],
         },
-        keys: {
-          button: 'common.details',
-          'items.0.title': 'services.cards.vartu-gamyba',
-          'items.1.title': 'services.cards.automatika',
-          'items.2.title': 'services.cards.remontas',
-          'items.3.title': 'services.cards.iejimo-varteliai',
-          'items.4.title': 'services.cards.tvoros',
-          'items.5.title': 'services.cards.krovimo-sistemos',
-          'items.6.title': 'services.cards.kelio-uztvarai',
-          'items.7.title': 'services.cards.domofonai',
-        },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -194,9 +151,8 @@ export const pages: PageDef[] = [
       title: 'Vartų gamyba ir montavimas | Vartumita, UAB',
       description: 'Vartų gamyba ir montavimas | Garažo vartai | Kiemo vartai | Pramoniniai vartai | Greitaeigiai vartai | Vartų, automatikų montavimas bei remontas',
     },
-    keys: { title: 'service.vartai.seo.title', description: 'service.vartai.seo.description' },
     blocks: [
-      { id: 'virsus', type: 'virsus', data: { title: 'Vartų gamyba ir montavimas' }, keys: { title: 'service.vartai.title' } },
+      { id: 'virsus', type: 'virsus', data: { title: 'Vartų gamyba ir montavimas' } },
       {
         id: 'ikonos',
         type: 'privalumai',
@@ -210,14 +166,6 @@ export const pages: PageDef[] = [
             { title: 'Vartų, automatikų remontas', icon: 'remontas' },
           ],
         },
-        keys: {
-          'items.0.title': 'service.vartai.highlights.garazo-vartai',
-          'items.1.title': 'service.vartai.highlights.kiemo-vartai',
-          'items.2.title': 'service.vartai.highlights.pramoniniai-vartai',
-          'items.3.title': 'service.vartai.highlights.greitaeigiai-vartai',
-          'items.4.title': 'service.vartai.highlights.automatika',
-          'items.5.title': 'service.vartai.highlights.remontas',
-        },
       },
       {
         id: 'kiemo-vartai',
@@ -229,12 +177,6 @@ export const pages: PageDef[] = [
           button: 'Užsakyti',
           link: '#susisiekti',
           anchor: 'kiemo-vartai',
-        },
-        keys: {
-          title: 'service.vartai.sections.kiemo-vartai.title',
-          text: 'service.vartai.sections.kiemo-vartai.paragraphs',
-          images: 'images.service.vartai.kiemo-vartai',
-          button: 'service.vartai.orderButton',
         },
       },
       {
@@ -250,12 +192,6 @@ export const pages: PageDef[] = [
           link: '#susisiekti',
           anchor: 'garazo-vartai',
         },
-        keys: {
-          title: 'service.vartai.sections.garazo-vartai.title',
-          text: 'service.vartai.sections.garazo-vartai.paragraphs',
-          images: 'images.service.vartai.garazo-vartai',
-          button: 'service.vartai.orderButton',
-        },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -268,9 +204,8 @@ export const pages: PageDef[] = [
       title: 'Tvorų gamyba ir montavimas Kaune | Vartumita, UAB',
       description: 'Tvorų gamybos ir montavimo paslaugos | Vartų ir įėjimo vartelių montavimas | Domofonų ir elektronspynių montavimas | Garantinis ir pogarantinis taisymas',
     },
-    keys: { title: 'service.tvoros.seo.title', description: 'service.tvoros.seo.description' },
     blocks: [
-      { id: 'virsus', type: 'virsus', data: { title: 'Tvorų gamyba ir montavimas' }, keys: { title: 'service.tvoros.title' } },
+      { id: 'virsus', type: 'virsus', data: { title: 'Tvorų gamyba ir montavimas' } },
       {
         id: 'tekstas',
         type: 'tekstas-foto',
@@ -279,7 +214,6 @@ export const pages: PageDef[] = [
           images: [own('tvoros-pvz-16'), own('tvoros-pvz-19')],
           contactLine: true,
         },
-        keys: { text: 'service.tvoros.paragraphs', images: 'images.service.tvoros.intro' },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -292,13 +226,11 @@ export const pages: PageDef[] = [
       title: 'Krovimo sistemų gamyba ir montavimas | Vartumita, UAB',
       description: 'Pramoninių krovimo sistemų gamybos ir montavimo paslaugos | Pramoninių krovimo sistemų automatikos įdiegimas | Atliekame profilaktinę patikrą ir remontą',
     },
-    keys: { title: 'service.krovimo-sistemos.seo.title', description: 'service.krovimo-sistemos.seo.description' },
     blocks: [
       {
         id: 'virsus',
         type: 'virsus',
         data: { title: 'Krovimo sistemų gamyba ir montavimas' },
-        keys: { title: 'service.krovimo-sistemos.title' },
       },
       {
         id: 'tekstas',
@@ -308,7 +240,6 @@ export const pages: PageDef[] = [
           images: [own('greitaeigiai-pramoniniai-vartai')],
           contactLine: true,
         },
-        keys: { text: 'service.krovimo-sistemos.paragraphs', images: 'images.service.krovimo-sistemos.intro' },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -321,13 +252,11 @@ export const pages: PageDef[] = [
       title: 'Kelio užtvarų gamyba ir montavimas Kaune | Vartumita, UAB',
       description: 'Kokybiškai ir nebrangiai montuojame kelio užtvarus, šlagbaumus bei jų automatiką | Atliekame profilaktinę patikrą ir remontą',
     },
-    keys: { title: 'service.kelio-uztvarai.seo.title', description: 'service.kelio-uztvarai.seo.description' },
     blocks: [
       {
         id: 'virsus',
         type: 'virsus',
         data: { title: 'Kelio užtvarų gamyba ir montavimas' },
-        keys: { title: 'service.kelio-uztvarai.title' },
       },
       {
         id: 'tekstas',
@@ -337,7 +266,6 @@ export const pages: PageDef[] = [
           images: [own('kelio-uztvarai-pvz')],
           contactLine: true,
         },
-        keys: { text: 'service.kelio-uztvarai.paragraphs', images: 'images.service.kelio-uztvarai.intro' },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -350,16 +278,11 @@ export const pages: PageDef[] = [
       title: 'Domofonų, elektroninių spynų montavimas ir remontas Kaune | Vartumita, UAB',
       description: 'Domofonų bei elektroninių spynų montavimo paslaugos | Atliekame jų profilaktinę patikrą ir remontą',
     },
-    keys: {
-      title: 'service.domofonai-ir-elektronines-spynos.seo.title',
-      description: 'service.domofonai-ir-elektronines-spynos.seo.description',
-    },
     blocks: [
       {
         id: 'virsus',
         type: 'virsus',
         data: { title: 'Domofonų, elektroninių spynų montavimas ir remontas' },
-        keys: { title: 'service.domofonai-ir-elektronines-spynos.title' },
       },
       {
         id: 'tekstas',
@@ -368,10 +291,6 @@ export const pages: PageDef[] = [
           text: p('Domofonai ir el. spynos – tai ne tik patogus funkcionalumas, bet ir saugumo garantija. Jie puikiai atlieka savo funkciją daugiabučiuose ir privačiuose namuose, komercinės paskirties pastatuose. Bendradarbiaujame su patikimais pažangių užrakto sistemų gamintojais, todėl savo klientams suteikiame galimybę rinktis platų funkcionalumą: vaizdo ir garso sistemas, nuotolinį valdymą ir kt. Atsižvelgdami į kliento poreikius, padedame pasirinkti tinkamiausią sprendimą ir atliekame montavimo bei priežiūros darbus.', 'Visas paslaugas gausite iš vienų rankų, todėl nereikės sukti galvos dėl užrakto sistemos veikimo ar garantinio aptarnavimo. Domofonai ir el. spynos gali būti derinami su įvairia apsaugos įranga, taip išplečiant jų funkcionalumą. Įėjimo / išėjimo kontrolė padeda apsaugoti patalpas nuo nepageidaujamų svečių, riboti lankytojų srautus. Tokios sistemos yra patogios, nes suteikia galimybę užraktą valdyti nuotoliniu būdu – tai svarbus privalumas, užtikrinantis patogumą tiek namuose, tiek komercinės paskirties patalpose.'),
           images: [own('domofonai-ir-el-spynos-2')],
           contactLine: true,
-        },
-        keys: {
-          text: 'service.domofonai-ir-elektronines-spynos.paragraphs',
-          images: 'images.service.domofonai-ir-elektronines-spynos.intro',
         },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
@@ -385,13 +304,11 @@ export const pages: PageDef[] = [
       title: 'Įėjimo vartelių gamyba ir montavimas Kaune | Vartumita, UAB',
       description: 'Įėjimo vartelių montavimas, remontas, priežiūra | Vartelių gamybai parenkamos medžiagos derinamos prie teritoriją juosiančios tvoros tipo',
     },
-    keys: { title: 'service.iejimo-varteliai.seo.title', description: 'service.iejimo-varteliai.seo.description' },
     blocks: [
       {
         id: 'virsus',
         type: 'virsus',
         data: { title: 'Įėjimo vartelių montavimas ir priežiūra' },
-        keys: { title: 'service.iejimo-varteliai.title' },
       },
       {
         id: 'tekstas',
@@ -401,7 +318,6 @@ export const pages: PageDef[] = [
           images: [own('vartai-tvoros-kelio-uztvarai-12'), own('varteliai-pvz-3')],
           contactLine: true,
         },
-        keys: { text: 'service.iejimo-varteliai.paragraphs', images: 'images.service.iejimo-varteliai.intro' },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -414,9 +330,8 @@ export const pages: PageDef[] = [
       title: 'Kiemo, garažo vartai, automatika | Vartumita, UAB',
       description: 'Mūsų atliktų darbų galerija | Garažo vartai | Kiemo vartai ir varteliai | Pramoniniai vartai | Tvoros | Kelio užtvarai',
     },
-    keys: { title: 'gallery.seo.title', description: 'gallery.seo.description' },
     blocks: [
-      { id: 'virsus', type: 'virsus', data: { title: 'Kiemo, garažo vartai, automatika' }, keys: { title: 'gallery.title' } },
+      { id: 'virsus', type: 'virsus', data: { title: 'Kiemo, garažo vartai, automatika' } },
       {
         id: 'galerija',
         type: 'galerija',
@@ -425,7 +340,6 @@ export const pages: PageDef[] = [
           contactLine: true,
           images: galleryImages,
         },
-        keys: { text: 'gallery.text', images: 'images.gallery' },
       },
       { id: 'susisiekti', type: 'susisiekti', data: {} },
     ],
@@ -438,22 +352,25 @@ export const pages: PageDef[] = [
       title: 'Kontaktai | Vartumita, UAB',
       description: 'Vadovas: Aleksandras Bražickas | El. paštas: info@vartumita.lt | Telefonas: +370 602 42644 | Adresas: Baltų pr. 139-35 (Šilainiai), 48201 Kaunas',
     },
-    keys: { title: 'contacts.seo.title', description: 'contacts.seo.description' },
     blocks: [
-      { id: 'virsus', type: 'virsus', data: { title: 'Vartumita, UAB' }, keys: { title: 'company.name' } },
+      { id: 'virsus', type: 'virsus', data: { title: 'Vartumita, UAB' } },
       {
         id: 'kontaktai',
         type: 'kontaktai',
         data: { phoneLabel: 'Telefonas', emailLabel: 'El. paštas', addressLabel: 'Adresas', hours: '', hoursLabel: 'Darbo laikas' },
-        keys: {
-          phoneLabel: 'contacts.phoneLabel',
-          emailLabel: 'contacts.emailLabel',
-          addressLabel: 'contacts.addressLabel',
-          hours: 'contacts.hours',
-          hoursLabel: 'contacts.hoursLabel',
-        },
       },
       { id: 'zemelapis', type: 'zemelapis', data: {} },
+    ],
+  },
+  {
+    // Lankytojai mato, kai yra bent vienas straipsnis (server/utils/content.ts)
+    id: 'straipsniai',
+    path: '/straipsniai',
+    title: 'Straipsniai',
+    seo: { title: 'Straipsniai ir patarimai | Vartumita, UAB', description: 'Patarimai apie vartus, tvoras ir jų automatiką' },
+    blocks: [
+      { id: 'virsus', type: 'virsus', data: { title: 'Straipsniai' } },
+      { id: 'straipsniai', type: 'straipsniai', data: {} },
     ],
   },
 ]

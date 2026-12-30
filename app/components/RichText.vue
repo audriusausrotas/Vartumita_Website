@@ -3,15 +3,24 @@
 import type { RichNode } from '../svetaine/tipai'
 
 defineProps<{ nodes: RichNode[] }>()
-const tags = { p: 'p', h: 'h3', ul: 'ul', ol: 'ol' } as const
-const styles = { p: 'whitespace-pre-line', h: 'text-xl leading-snug font-bold text-dark', ul: 'list-inside list-disc', ol: 'list-inside list-decimal' }
+const tags = { p: 'p', h: 'h3', h3: 'h4', ul: 'ul', ol: 'ol' } as const
+const styles = {
+  p: 'whitespace-pre-line',
+  h: 'text-xl leading-snug font-bold text-dark',
+  h3: 'font-bold text-dark',
+  ul: 'list-inside list-disc',
+  ol: 'list-inside list-decimal',
+}
 </script>
 
 <template>
   <div class="space-y-4">
-    <component :is="tags[node.kind]" v-for="(node, i) in nodes" :key="i" :class="styles[node.kind]">
-      <template v-if="node.kind === 'p' || node.kind === 'h'"><RichRuns :runs="node.lines[0] ?? []" /></template>
-      <template v-else><li v-for="(line, j) in node.lines" :key="j"><RichRuns :runs="line" /></li></template>
-    </component>
+    <template v-for="(node, i) in nodes" :key="i">
+      <hr v-if="node.kind === 'hr'" class="border-black/15" />
+      <component :is="tags[node.kind]" v-else :class="styles[node.kind]">
+        <template v-if="node.kind === 'ul' || node.kind === 'ol'"><li v-for="(line, j) in node.lines" :key="j"><RichRuns :runs="line" /></li></template>
+        <RichRuns v-else :runs="node.lines[0] ?? []" />
+      </component>
+    </template>
   </div>
 </template>

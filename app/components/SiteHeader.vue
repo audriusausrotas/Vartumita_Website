@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// Puslapiai po „Paslaugos“; pavadinimai – bendras laukas service.<adresas>.navTitle
-const services = ['vartai', 'tvoros', 'krovimo-sistemos', 'kelio-uztvarai', 'domofonai-ir-elektronines-spynos', 'iejimo-varteliai']
+import type { MenuLink } from '../svetaine/tipai'
 
 const site = useSite()
 const route = useRoute()
@@ -9,15 +8,9 @@ const menuOpen = ref(false)
 // Uždarom mobilų meniu perėjus į kitą puslapį
 watch(() => route.fullPath, () => (menuOpen.value = false))
 
-const isServicePath = computed(() => route.path === '/paslaugos' || services.some((slug) => route.path === `/${slug}`))
-
-const { t } = useContent()
-const links = computed(() => [
-  { to: '/', label: t('menu.home') },
-  { to: '/paslaugos', label: t('menu.services'), children: services.map((slug) => ({ to: `/${slug}`, label: t(`service.${slug}.navTitle`) })) },
-  { to: '/galerija', label: t('menu.gallery') },
-  { to: '/kontaktai', label: t('menu.contacts') },
-])
+// Punktai – bendras laukas „menu“; vedantys į nesamą puslapį čia nebeateina (server/utils/content.ts)
+const { menu } = useContent()
+const isInside = (item: MenuLink) => item.link === route.path || item.children.some((child) => child.link === route.path)
 const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase transition-colors duration-200 hover:text-brand-bright'
 </script>
 
@@ -31,22 +24,22 @@ const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase t
       <!-- Kompiuteris -->
       <nav class="hidden md:block" aria-label="Pagrindinis meniu">
         <ul class="flex items-center gap-6 lg:gap-8">
-          <li v-for="link in links" :key="link.to" class="group relative">
-            <NuxtLink
-              :to="link.to"
-              :class="[linkClass, 'flex items-center gap-1 py-7', link.children && isServicePath ? 'text-brand-bright!' : '']"
+          <li v-for="(item, i) in menu" :key="i" class="group relative">
+            <MenuItem
+              :link="item.link"
+              :class="[linkClass, 'flex items-center gap-1 py-7', item.children.length && isInside(item) ? 'text-brand-bright!' : '']"
               exact-active-class="text-brand-bright!"
             >
-              {{ link.label }}
-              <BaseIcon v-if="link.children" name="chevron-down" class="size-4" />
-            </NuxtLink>
+              {{ item.title }}
+              <BaseIcon v-if="item.children.length" name="chevron-down" class="size-4" />
+            </MenuItem>
             <ul
-              v-if="link.children"
+              v-if="item.children.length"
               class="invisible absolute top-full left-1/2 w-75 -translate-x-1/2 bg-white opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
             >
-              <li v-for="child in link.children" :key="child.to">
-                <NuxtLink :to="child.to" class="block px-6 py-4 text-[17px] leading-7 font-bold text-dark transition-colors hover:bg-dark hover:text-white" exact-active-class="bg-dark text-white!">
-                  {{ child.label }}
+              <li v-for="(child, j) in item.children" :key="j">
+                <NuxtLink :to="child.link" class="block px-6 py-4 text-[17px] leading-7 font-bold text-dark transition-colors hover:bg-dark hover:text-white" exact-active-class="bg-dark text-white!">
+                  {{ child.title }}
                 </NuxtLink>
               </li>
             </ul>
@@ -81,11 +74,11 @@ const linkClass = 'text-[15px] font-bold tracking-[0.03em] text-dark uppercase t
     <!-- Telefonas -->
     <nav v-show="menuOpen" id="mobile-menu" class="border-t border-black/5 bg-white md:hidden" aria-label="Meniu">
       <ul class="container-page py-3">
-        <li v-for="link in links" :key="link.to">
-          <NuxtLink :to="link.to" :class="[linkClass, 'block py-3']" exact-active-class="text-brand-bright!">{{ link.label }}</NuxtLink>
-          <ul v-if="link.children" class="mb-2 border-l-2 border-mist pl-4">
-            <li v-for="child in link.children" :key="child.to">
-              <NuxtLink :to="child.to" class="block py-2.5 text-[17px] font-bold text-dark" exact-active-class="text-brand-bright!">{{ child.label }}</NuxtLink>
+        <li v-for="(item, i) in menu" :key="i">
+          <MenuItem :link="item.link" :class="[linkClass, 'block py-3']" exact-active-class="text-brand-bright!">{{ item.title }}</MenuItem>
+          <ul v-if="item.children.length" class="mb-2 border-l-2 border-mist pl-4">
+            <li v-for="(child, j) in item.children" :key="j">
+              <NuxtLink :to="child.link" class="block py-2.5 text-[17px] font-bold text-dark" exact-active-class="text-brand-bright!">{{ child.title }}</NuxtLink>
             </li>
           </ul>
         </li>

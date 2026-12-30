@@ -41,6 +41,12 @@ export const blocks: BlockDef[] = [
     fields: [eyebrow, title, text, contactLine, button, link, background],
   },
   {
+    type: 'ilgas-tekstas',
+    title: 'Ilgas tekstas',
+    hint: 'Straipsnio ar taisyklių tekstas su paantraštėmis, sąrašais ir nuorodomis',
+    fields: [text],
+  },
+  {
     type: 'korteles',
     title: 'Kortelės',
     hint: 'Paslaugos ar privalumai su ikonomis ir nuorodomis',
@@ -104,6 +110,12 @@ export const blocks: BlockDef[] = [
         options: ['garazo-vartai', 'kiemo-vartai', 'pramoniniai-vartai', 'kelio-uztvarai', 'tvoros', 'varteliai'].map((id) => ({ id, label: `gallery.categories.${id}` })),
       },
     ],
+  },
+  {
+    type: 'straipsniai',
+    title: 'Straipsniai',
+    hint: 'Straipsnių sąrašas, naujausi – pradžioje. Kol straipsnių nėra, nerodomas',
+    fields: [title, { key: 'show', label: 'Kiek rodyti', type: 'select', options: [{ id: 'all', label: 'Visus' }, { id: '3', label: '3 naujausius' }] }, background],
   },
   {
     type: 'duk',

@@ -11,8 +11,9 @@
   --color-dark: #4a4a4a;
   --color-mist: #eff2f6;
 
-  --font-serif: 'Noto Serif', Georgia, serif;
-  --font-sans: 'Source Sans 3', system-ui, sans-serif;
+  /* šriftai keičiami Platformoje (theme.headingFont, theme.textFont → app.vue) */
+  --font-serif: var(--heading-font, 'Noto Serif'), Georgia, serif;
+  --font-sans: var(--text-font, 'Source Sans 3'), system-ui, sans-serif;
 }
 
 @layer base {

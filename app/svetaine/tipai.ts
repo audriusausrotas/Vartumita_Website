@@ -15,9 +15,9 @@ export interface RichRun {
   href?: string
 }
 
-/** Formatuotas tekstas: pastraipos (p), paantraštės (h) ir sąrašai (ul, ol – po eilutę punktui) */
+/** Formatuotas tekstas: pastraipos (p), paantraštės (h, mažesnė – h3), sąrašai (ul, ol – po eilutę punktui) ir linija (hr, be eilučių) */
 export interface RichNode {
-  kind: 'p' | 'h' | 'ul' | 'ol'
+  kind: 'p' | 'h' | 'h3' | 'ul' | 'ol' | 'hr'
   lines: RichRun[][]
 }
 
@@ -30,7 +30,6 @@ export interface Field {
   group?: string
   default?: unknown
   required?: boolean
-  seo?: boolean
   format?: 'email' | 'url'
   hint?: string
   max?: number
@@ -64,11 +63,19 @@ export interface SitePage {
   path: string
   title: string
   seo: Seo
+  /** Straipsnis: seo.description – ir trumpas aprašymas sąraše */
+  article?: boolean
+  /** 2026-12-30 */
+  date?: string
+  cover?: SiteImage[]
   blocks: Block[]
 }
 
-/** keys – iš kurių senųjų laukų (website.json) paimti anksčiau Platformoje pakeistas reikšmes */
-export interface PageDef extends Omit<SitePage, 'blocks'> {
-  keys?: Record<string, string>
-  blocks: (Block & { keys?: Record<string, string> })[]
+/** Straipsnis sąraše (blokas „straipsniai“) */
+export type ArticleCard = Pick<SitePage, 'path' | 'title' | 'date'> & { text: string; image?: SiteImage }
+
+export interface MenuLink {
+  title: string
+  link: string
+  children: { title: string; link: string }[]
 }

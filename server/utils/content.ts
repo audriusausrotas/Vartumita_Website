@@ -2,8 +2,8 @@
 // rodomas paskutinis gautas, o jo dar nesant – numatytasis: svetainė veikia ir be Platformos.
 import { createHash } from 'node:crypto'
 import type { H3Event } from 'h3'
-import { defaults, pages, ready, schema } from '~~/app/svetaine'
-import type { Data, SitePage } from '~~/app/svetaine/tipai'
+import { ARTICLES, defaults, pages, ready, schema } from '~~/app/svetaine'
+import type { ArticleCard, Data, MenuLink, SitePage } from '~~/app/svetaine/tipai'
 
 /** Aprašas Platformai ir jo maiša: pagal ją Platforma žino, kad svetainė pasikeitė, ir aprašą pasiima iš naujo */
 export const schemaText = JSON.stringify(schema)
@@ -13,25 +13,46 @@ interface Content {
   fields: Data
   pages: SitePage[]
 }
-
-const merge = (changes: Content): Content => {
-  const changed = new Map(changes.pages.map((page) => [page.id, page]))
-  const own = pages.map((page) => changed.get(page.id) ?? page)
-  const ids = new Set(pages.map((page) => page.id))
-  return {
-    fields: { ...defaults, ...changes.fields },
-    pages: [...own, ...changes.pages.filter((page) => !ids.has(page.id))].map(ready),
-  }
+/** Platformos atsakymas: tik kas pakeista; hidden – paslėpti pačios svetainės straipsniai */
+interface Changes extends Content {
+  hidden?: string[]
 }
+
+/** Meniu be punktų į puslapius, kurių nėra (nepaskelbtas, ištrintas, straipsniai – kol nė vieno nėra) */
+const menu = (items: MenuLink[], pages: SitePage[]): MenuLink[] => {
+  const exists = (link: string) => !link.startsWith('/') || pages.some((page) => page.path === link.replace(/[?#].*$/, ''))
+  return items
+    .map((item) => ({ ...item, children: item.children.filter((child) => exists(child.link)) }))
+    .filter((item) => (item.link ? exists(item.link) : item.children.length))
+}
+
+/** preview – redaktorius mato ir dar tuščią straipsnių puslapį */
+const merge = (changes: Changes, preview = false): Content => {
+  const changed = new Map(changes.pages.map((page) => [page.id, page]))
+  const ids = new Set(pages.map((page) => page.id))
+  const all = [...pages.map((page) => changed.get(page.id) ?? page), ...changes.pages.filter((page) => !ids.has(page.id))]
+    .filter((page) => !changes.hidden?.includes(page.id))
+    .map(ready)
+  const shown = preview || all.some((page) => page.article) ? all : all.filter((page) => page.path !== ARTICLES)
+  const fields: Data = { ...defaults, ...changes.fields }
+  return { fields: { ...fields, menu: menu(fields.menu as MenuLink[], shown) }, pages: shown }
+}
+
+/** Straipsnių sąrašas: naujausi – pradžioje */
+export const articleCards = ({ pages }: Content): ArticleCard[] =>
+  pages
+    .filter((page) => page.article)
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+    .map(({ path, title, date, seo, cover }) => ({ path, title, date, text: seo.description, image: cover?.[0] }))
 
 async function load(token?: string): Promise<Content> {
   const { contentUrl } = useRuntimeConfig()
   const url = new URL('site', contentUrl) // …/api/website/content → …/api/website/site
   url.searchParams.set('v', schemaHash)
   if (token) url.searchParams.set('perziura', token)
-  const body = await $fetch<{ success?: boolean; data?: Content; message?: string }>(url.href, { timeout: 4000, retry: 0 })
+  const body = await $fetch<{ success?: boolean; data?: Changes; message?: string }>(url.href, { timeout: 4000, retry: 0 })
   if (!body?.success || !Array.isArray(body.data?.pages)) throw new Error(body?.message || 'netikėtas atsakymas')
-  return merge(body.data)
+  return merge(body.data, !!token)
 }
 
 // Vienam puslapiui turinio prireikia kelis kartus (laukai, puslapis), todėl Platformos klausiama ne dažniau kaip kas FRESH_MS

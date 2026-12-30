@@ -29,12 +29,16 @@ const spaced = (i: number) => {
 
 <template>
   <div>
+    <ArticleHead v-if="page?.article" :page="page" />
     <component
       :is="components[block.type]"
       v-for="(block, i) in page?.blocks"
       :key="block.id"
-      v-bind="{ ...block.data, ...(block.type === 'virsus' && { first: i === 0 }), ...(spaced(i) && { tight: spaced(i - 1) }), ...(['tekstas-foto', 'nuotraukos'].includes(block.type) && { pageTitle }) }"
+      v-bind="{ ...block.data, ...(block.type === 'virsus' && { first: i === 0 && !page?.article }), ...(spaced(i) && { tight: spaced(i - 1) }), ...(['tekstas-foto', 'nuotraukos'].includes(block.type) && { pageTitle }), ...(block.type === 'straipsniai' && { articles: page?.articles }) }"
       :data-blokas="block.id"
     />
+    <p v-if="page?.article" class="container-page pt-4 pb-20 text-center">
+      <BaseButton link="/straipsniai">Visi straipsniai</BaseButton>
+    </p>
   </div>
 </template>

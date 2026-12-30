@@ -36,12 +36,14 @@ export default defineNuxtConfig({
     },
   },
 
-  // Šriftai parsiunčiami build metu ir aptarnaujami iš savo serverio (be užklausų į Google)
+  // Šriftai parsiunčiami build metu ir aptarnaujami iš savo serverio (be užklausų į Google). Klientas renkasi iš app/svetaine/sriftai.ts;
+  // naršyklė atsisiunčia tik pasirinktus.
   fonts: {
     defaults: { subsets: ['latin', 'latin-ext'] },
     families: [
       { name: 'Noto Serif', provider: 'google', weights: [400, 700], global: true },
       { name: 'Source Sans 3', provider: 'google', weights: [400, 600, 700], global: true },
+      ...['Lora', 'Playfair Display', 'Open Sans', 'Montserrat'].map((name) => ({ name, provider: 'google', weights: [400, 700], global: true })),
     ],
   },
 

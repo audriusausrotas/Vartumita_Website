@@ -1,5 +1,5 @@
 // Visam tinklapiui bendri laukai (svetaine/laukai.ts): numatytosios reikšmės ir Platformoje pakeistos. Užkraunami vieną kartą app.vue.
-import type { SiteImage } from '../svetaine/tipai'
+import type { MenuLink, SiteImage } from '../svetaine/tipai'
 
 const KEY = 'site'
 
@@ -23,5 +23,7 @@ export const useContent = () => {
 
   const images = (key: string): SiteImage[] => (data.value?.[key] as SiteImage[] | undefined) ?? []
 
-  return { t, images }
+  const menu = computed(() => (data.value?.menu as MenuLink[] | undefined) ?? [])
+
+  return { t, images, menu }
 }

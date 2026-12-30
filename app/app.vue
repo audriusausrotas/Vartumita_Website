@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { fontOf } from './svetaine/sriftai'
+
 // Bendri laukai – prieš piešiant bet kurį puslapį. Klaida galima tik redaktoriaus peržiūroje (nebegalioja žetonas).
 const { error } = await useSiteLoad()
 if (error.value) throw createError({ statusCode: error.value.statusCode ?? 503, message: 'Peržiūra nepasiekiama', fatal: true })
@@ -8,11 +10,15 @@ const { t } = useContent()
 const { siteUrl } = useRuntimeConfig().public
 
 // Struktūrizuoti įmonės duomenys Google'ui (adresas, telefonas, veiklos sritis)
-// Pagrindinė spalva (bendras laukas)
-const color = computed(() => t('theme.color'))
+// Pagrindinė spalva ir šriftai (bendri laukai)
+const style = computed(() => {
+  const color = t('theme.color')
+  const [heading, text] = [fontOf(t('theme.headingFont')), fontOf(t('theme.textFont'))]
+  return [/^#[0-9a-f]{6}$/.test(color) && `--accent: ${color}`, heading && `--heading-font: '${heading}'`, text && `--text-font: '${text}'`].filter(Boolean).join('; ')
+})
 
 useHead({
-  htmlAttrs: { style: () => (/^#[0-9a-f]{6}$/.test(color.value) ? `--accent: ${color.value}` : undefined) },
+  htmlAttrs: { style },
   script: [
     {
       type: 'application/ld+json',

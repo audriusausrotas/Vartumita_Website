@@ -5,8 +5,12 @@ import type { Block, Data, Field, SitePage } from './tipai'
 
 export { blocks, fields, groups, pages }
 
+export const ARTICLES = '/straipsniai'
+
 /** Visas aprašas – jį skaito Platforma (server/routes/platforma.json.get.ts) */
 export const schema = {
+  // adreso pradžia ir kuo prasideda naujas straipsnis
+  articles: { path: ARTICLES, blocks: [{ id: 'tekstas', type: 'ilgas-tekstas', data: {} }] },
   groups,
   fields,
   blocks,
@@ -37,6 +41,7 @@ export const ready = (page: SitePage): SitePage => ({
   path: page.path,
   title: page.title,
   seo: page.seo,
+  ...(page.article && { article: true, date: page.date, cover: page.cover }),
   blocks: page.blocks.flatMap((block): Block[] => {
     const def = blocks.find((b) => b.type === block.type)
     return def ? [{ id: block.id, type: block.type, data: fill(def.fields, block.data) }] : []

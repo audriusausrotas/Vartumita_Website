@@ -15,12 +15,14 @@ npm run images     # paveiksliukų optimizavimas (žr. žemiau)
 ## Turinys
 
 Puslapiai sudėti iš blokų. Klientas juos redaguoja Vartumitos sistemoje (Platforma, „Tinklapis“): keičia tekstus ir nuotraukas, prideda,
-perkelia ir slepia blokus, kuria naujus puslapius. Kokius blokus ir laukus galima redaguoti, aprašo ši svetainė (`/platforma.json`), o
+perkelia ir slepia blokus, kuria naujus puslapius ir straipsnius, keičia meniu, spalvą ir šriftus. Kokius blokus ir laukus galima redaguoti, aprašo ši svetainė (`/platforma.json`), o
 Platforma atsiunčia tik tai, kas pakeista (`server/utils/content.ts`). Platformai neatsakant rodomas paskutinis gautas arba pradinis turinys.
 Paskelbti pakeitimai matosi per kelias sekundes. Susitarimas su Platforma – jos README „Tinklapio redaktorius“.
 
 **Naujas blokas:** įrašas `app/blokai/index.ts` (laukai) ir `app/blokai/<type>.vue` (išvaizda; laukai ateina kaip props). Įkėlus svetainę,
 blokas redaktoriuje atsiranda pats. **Naujas laukas** bloke – taip pat, su `default`, jei tuščias netinka.
+Meniu punktas į nepaskelbtą puslapį nerodomas; puslapis „Straipsniai“ atsiranda paskelbus pirmą straipsnį. Naujas šriftas –
+`app/svetaine/sriftai.ts` ir `nuxt.config.ts`.
 Puslapių ir blokų `id` bei laukų `key` nekeisti: pagal juos randami kliento pakeitimai.
 
 Nustatymai: `NUXT_CONTENT_URL` – Platformos adresas (`…/api/website/content`), `NUXT_PUBLIC_PLATFORM_URL` – kieno redaktorius gali rodyti
@@ -28,7 +30,7 @@ peržiūrą; numatyti – `nuxt.config.ts`.
 
 ## Struktūra
 
-- `app/svetaine/` – aprašas Platformai: `puslapiai.ts` (puslapiai ir pradinis turinys), `laukai.ts` (bendri laukai: kontaktai, meniu, spalva)
+- `app/svetaine/` – aprašas Platformai: `puslapiai.ts` (puslapiai ir pradinis turinys), `laukai.ts` (bendri laukai: meniu, spalva, šriftai, kontaktai)
 - `app/blokai/` – blokai
 - `app/pages/[...slug].vue` – visi puslapiai
 - `app/composables/` – `useContent` (bendri laukai: `t('company.phone')`), `useSite` (įmonės duomenys), `usePageSeo`
