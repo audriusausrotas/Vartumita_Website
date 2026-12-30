@@ -3,9 +3,11 @@ import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
 const notFound = computed(() => props.error.statusCode === 404)
-// Bendrų laukų nėra (nebegalioja peržiūra) – be antraštės / footer'io, kad nebūtų tuščių vietų
-const hasContent = computed(() => !!useNuxtData('site').data.value)
-const title = computed(() => (notFound.value ? 'Puslapis nerastas' : hasContent.value ? 'Įvyko klaida' : 'Peržiūra nebegalioja'))
+// Atidarius neegzistuojantį adresą app.vue nepaleidžiamas, todėl bendri laukai užkraunami ir čia.
+// Jų nėra (nebegalioja peržiūra) – be antraštės / footer'io, kad nebūtų tuščių vietų
+const hasContent = !!(await useSiteLoad()).data.value
+if (hasContent) useSiteHead()
+const title = computed(() => (notFound.value ? 'Puslapis nerastas' : hasContent ? 'Įvyko klaida' : 'Peržiūra nebegalioja'))
 
 useSeoMeta({ title: () => `${title.value} | Vartumita`, robots: 'noindex' })
 </script>

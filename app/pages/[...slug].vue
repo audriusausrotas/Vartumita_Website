@@ -14,7 +14,7 @@ const path = route.path.replace(/(.)\/+$/, '$1')
 const { data: page, error } = await useFetch('/api/page', { key: `page:${path}`, query: { path, perziura: usePreviewToken() } })
 if (!page.value) {
   const statusCode = error.value?.statusCode ?? 500
-  throw createError({ statusCode, message: statusCode === 404 ? 'Puslapis nerastas' : 'Klaida', fatal: true })
+  throw createError({ statusCode, message: statusCode === 404 ? 'Puslapis nerastas' : 'Klaida', fatal: import.meta.client })
 }
 
 usePageSeo(() => page.value)
