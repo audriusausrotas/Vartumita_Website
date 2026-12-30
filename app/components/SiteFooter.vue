@@ -1,5 +1,7 @@
 <script setup lang="ts">
 const site = useSite()
+const { t } = useContent()
+const { enabled, reset } = useCookieConsent()
 const year = new Date().getFullYear()
 </script>
 
@@ -28,7 +30,11 @@ const year = new Date().getFullYear()
       </a>
     </div>
     <div class="border-t border-white/10 py-4 text-center text-sm text-white/80">
-      © {{ year }} {{ site.name }}. Visos teisės saugomos.
+      <p>© {{ year }} {{ site.name }}. Visos teisės saugomos.</p>
+      <p v-if="t('privacy') || enabled" class="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-1">
+        <NuxtLink v-if="t('privacy')" :to="t('privacy')" class="underline underline-offset-4 transition-colors hover:text-brand-bright">Privatumo politika</NuxtLink>
+        <button v-if="enabled" type="button" class="cursor-pointer underline underline-offset-4 transition-colors hover:text-brand-bright" @click="reset">Slapukų pasirinkimas</button>
+      </p>
     </div>
   </footer>
 </template>

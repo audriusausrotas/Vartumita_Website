@@ -1,9 +1,11 @@
 <script setup lang="ts">
-// Google žemėlapis kraunamas tik paspaudus: be paspaudimo – jokių Google slapukų ir lėto iframe,
-// todėl svetainei nereikia slapukų juostos.
+// Google žemėlapis kraunamas tik paspaudus arba sutikus slapukų juostoje: iki tol – jokių Google slapukų ir lėto iframe,
+// todėl svetainei slapukų juosta nebūtina.
 const props = defineProps<{ query: string; label: string }>()
 
-const loaded = ref(false)
+const { allowed } = useCookieConsent()
+const clicked = ref(false)
+const loaded = computed(() => clicked.value || allowed.value)
 const q = encodeURIComponent(props.query)
 const embedSrc = `https://www.google.com/maps?q=${q}&z=15&output=embed`
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`
@@ -24,7 +26,7 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${q}`
       <BaseIcon name="pin" class="size-12 text-brand-bright" />
       <p class="font-semibold text-dark">{{ label }}</p>
       <div class="flex flex-wrap justify-center gap-3">
-        <BaseButton variant="primary" @click="loaded = true">Rodyti žemėlapį</BaseButton>
+        <BaseButton variant="primary" @click="clicked = true">Rodyti žemėlapį</BaseButton>
         <BaseButton :link="mapsHref">Atidaryti Google Maps</BaseButton>
       </div>
     </div>

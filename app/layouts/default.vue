@@ -9,5 +9,6 @@
       <slot />
     </main>
     <SiteFooter />
+    <CookieBar />
   </div>
 </template>

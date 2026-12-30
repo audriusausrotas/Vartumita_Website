@@ -9,6 +9,7 @@ export const groups = [
   { id: 'imone', title: 'Kontaktai ir rekvizitai', path: '/kontaktai' },
   { id: 'bendri', title: 'Bendri tekstai', path: '/' },
   { id: 'galerija', title: 'Galerijos kategorijos', path: '/galerija' },
+  { id: 'slapukai', title: 'Slapukų juosta', path: '/' },
 ]
 
 export const fields: Field[] = [
@@ -179,4 +180,20 @@ export const fields: Field[] = [
   },
   { key: 'gallery.categories.tvoros', group: 'galerija', label: 'Tvoros', type: 'text', default: 'Tvoros' },
   { key: 'gallery.categories.varteliai', group: 'galerija', label: 'Varteliai', type: 'text', default: 'Varteliai' },
+  {
+    key: 'cookies.show',
+    group: 'slapukai',
+    label: 'Rodyti slapukų juostą',
+    type: 'bool',
+    default: false,
+    hint: 'Įjunkite, kai tinklapyje atsiras „Google Analytics“, reklama ar kiti slapukai. Dabar tinklapis veikia ir be jos',
+  },
+  {
+    key: 'cookies.text',
+    group: 'slapukai',
+    label: 'Juostos tekstas',
+    type: 'textarea',
+    default: 'Būtini dalykai įkeliami visada, o kitų įmonių slapukai, pvz. „Google“ žemėlapio, – tik jums sutikus.',
+    required: true,
+  },
 ]

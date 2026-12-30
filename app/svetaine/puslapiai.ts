@@ -1,6 +1,7 @@
 // Svetainės puslapiai ir jų pradinis turinys. Klientui pakeitus puslapį Platformoje, rodomas jo variantas, o šis – kol nekeistas.
 import { galleryImages } from '../data/gallery'
 import { ownImageSrc } from '../utils/ownImageSrc'
+import privacy from './privatumas.json'
 import type { SitePage, RichNode, SiteImage } from './tipai'
 
 const own = (name: string): SiteImage => ({ src: ownImageSrc(name) })
@@ -371,6 +372,17 @@ export const pages: SitePage[] = [
     blocks: [
       { id: 'virsus', type: 'virsus', data: { title: 'Straipsniai' } },
       { id: 'straipsniai', type: 'straipsniai', data: {} },
+    ],
+  },
+  {
+    // Nuoroda – puslapio apačioje ir slapukų juostoje (server/api/site.get.ts)
+    id: 'privatumo-politika',
+    path: '/privatumo-politika',
+    title: 'Privatumo politika',
+    seo: { title: 'Privatumo politika | Vartumita, UAB', description: 'Kokius asmens duomenis gauna UAB „Vartumita“, kam juos naudoja ir kiek laiko saugo' },
+    blocks: [
+      { id: 'virsus', type: 'virsus', data: { title: 'Privatumo politika' } },
+      { id: 'tekstas', type: 'ilgas-tekstas', data: { text: privacy } },
     ],
   },
 ]
