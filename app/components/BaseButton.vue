@@ -11,7 +11,7 @@ const props = withDefaults(
 // Dydis ir spalvos užvedus – kaip senoje vartumita.lt
 const variants = {
   primary: 'border-brand-bright bg-brand-bright text-white hover:border-white hover:bg-white hover:text-dark',
-  outline: 'border-dark text-dark hover:border-brand-bright hover:bg-brand-bright hover:text-white',
+  outline: 'border-dark text-dark hover:border-brand-bright hover:bg-brand-bright hover:text-(--on-brand,#fff)',
   light: 'border-white text-white hover:bg-white hover:text-dark',
 }
 

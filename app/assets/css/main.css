@@ -38,6 +38,17 @@
   }
 }
 
+/* Balta kortelė: jos tekstas toks pat, kad ir koks būtų bloko fonas (useBackground) */
+@utility paper {
+  --color-brand-bright: var(--accent, #ff3a22);
+  --color-brand: color-mix(in srgb, var(--accent, #ff3a22) 82%, black);
+  --color-ink: #4a4a4a;
+  --color-ink-muted: #5f5e66;
+  --color-dark: #4a4a4a;
+  --on-brand: #fff;
+  @apply bg-white text-ink;
+}
+
 @utility container-page {
   @apply mx-auto w-full max-w-[1250px] px-5 sm:px-8;
 }

@@ -14,7 +14,7 @@ defineProps<{
 </script>
 
 <template>
-  <article class="flex flex-col items-center bg-white px-6 py-12 text-center shadow-[0_2px_14px_rgb(0_0_0/0.08)]">
+  <article class="flex flex-col items-center paper px-6 py-12 text-center shadow-[0_2px_14px_rgb(0_0_0/0.08)]">
     <BaseIcon :name="icon" class="mb-6 h-13 w-16 text-brand-bright" />
     <component :is="headingLevel ?? 'h3'" class="text-xl leading-snug font-bold text-dark">{{ title }}</component>
     <p v-if="text" class="mt-3 leading-8 whitespace-pre-line">{{ text }}</p>

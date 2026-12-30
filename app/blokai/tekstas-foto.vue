@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { RichNode, SiteImage } from '../svetaine/tipai'
 
-defineProps<{
+const props = defineProps<{
+  look: string
   title: string
   text: RichNode[]
   images: SiteImage[]
@@ -13,12 +14,13 @@ defineProps<{
   anchor: string
   pageTitle?: string
 }>()
+const colors = useBackground(() => props.background)
 </script>
 
 <template>
-  <section :id="anchor || undefined" :class="['py-16', background === 'mist' ? 'bg-mist' : '']">
+  <section :id="anchor || undefined" class="py-16" v-bind="colors">
     <div class="container-page">
-      <MediaBlock :title="title" :text="text" :images="images" :alt="title || pageTitle || ''" :reverse="side === 'left'">
+      <MediaBlock :look="look" :title="title" :text="text" :images="images" :alt="title || pageTitle || ''" :reverse="side === 'left'">
         <ContactLine v-if="contactLine" class="mt-6" />
         <BaseButton v-if="button && link" :link="link" class="mt-9">{{ button }}</BaseButton>
       </MediaBlock>
