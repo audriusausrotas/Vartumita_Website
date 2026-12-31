@@ -27,12 +27,12 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     // Vartumitos sistema (Platforma): iš šalia esančio …/site – paskelbti pakeitimai, …/siteMedia – nuotraukos. Serveryje – vietinis adresas: NUXT_CONTENT_URL (/etc/tinklapiai/vartumita.env)
-    contentUrl: 'https://vartumita.mtsoft-apps.lt/api/website/content',
+    contentUrl: 'https://vtsoft.inosoft.lt/api/website/content',
     public: {
       // Naudojama canonical, OG ir sitemap absoliutiems adresams
       siteUrl: 'https://www.vartumita.lt',
       // Kieno redaktorius gali rodyti peržiūrą savo lange (NUXT_PUBLIC_PLATFORM_URL)
-      platformUrl: 'https://vartumita.mtsoft-apps.lt',
+      platformUrl: 'https://vtsoft.inosoft.lt',
     },
   },
 
